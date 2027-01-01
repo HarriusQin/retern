@@ -1,0 +1,90 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,4 +1,5 @@
+ mod audit;
++mod cadence;
+ mod client;
+ mod config;
+ mod guard;
+--- a/src/session/server.rs
++++ b/src/session/server.rs
+@@ -96,4 +96,5 @@
+     let mut inline_count = 0usize;
+     let mut combined = 0usize;
++    let mut clock = crate::cadence::Cadence::new(c, fused);
+     let mut stats = Stats {
+         adaptive: true,
+@@ -109,4 +110,5 @@
+         let data = if let Some(due) = acks.due {
+             if Instant::now() >= due || acks.count >= 64 {
++                clock.sample(c, false);
+                 tx.write_all(&acks.take()).await?;
+                 continue;
+@@ -121,7 +123,9 @@
+         let Some(mut data) = data else { break };
+         if modern && matches!(&data,Output::Bytes(b) if b==&[1]) {
++            clock.input();
+             acks.add(Instant::now());
+             continue;
+         }
++        let mut joined = false;
+         if fused
+             && let Output::Frame(f) = &mut data
+@@ -129,5 +133,9 @@
+             && f.plan.delivery == sender::Delivery::Reliable
+         {
+-            combined += usize::from(acks.pack_echo(&mut f.plan.body));
++            joined = acks.pack_echo(&mut f.plan.body);
++            combined += usize::from(joined);
++        }
++        if matches!(data, Output::Frame(_)) || acks.count > 0 {
++            clock.sample(c, joined && acks.count == 0);
+         }
+         let inline = match &data {
+@@ -163,4 +171,5 @@
+             Output::End => {
+                 if trace() {
++                    clock.report(c);
+                     if fused {
+                         println!("inline_frames={inline_count} combined={combined}");
+--- a/scripts/bench.py
++++ b/scripts/bench.py
+@@ -325,4 +325,5 @@
+                 "TERN_HOME": str(Path(tmp) / "client"),
+                 "TERN_SESSION_V1": "0",
++                "TERN_SESSION_V3": "1",
+             }
+             pin = (
+@@ -334,4 +335,11 @@
+                 raise RuntimeError("missing client pin")
+             command = setup + 'export TERN_HOME="$work/tern" TERN_SESSION_STATS=1\n'
++            mode = os.environ.get("TERN_ACK_POLICY", "base")
++            if mode not in ("base", "timing", "cost"):
++                raise ValueError("unknown clock mode")
++            command += f"export TERN_SESSION_V3=1 TERN_ACK_POLICY={mode}\n"
++            if os.environ.get("TERN_SESSION_V4") == "1":
++                command += "export TERN_SESSION_V4=1\n"
++            stats["ack_policy"] = mode
+             if args.via == "relay-session1":
+                 command += "export TERN_SESSION_V1=1\n"
+@@ -533,5 +541,5 @@
+                 time.sleep(1.2)
+             if args.drop_at == len(delays) + 1:
+-                time.sleep(0.45)
++                # Preserve the active input cadence during loss injection.
+                 meter.arm(args.drop_min_bytes)
+             if args.display in ("predict", "fast"):
+@@ -577,5 +585,12 @@
+                         )
+             if args.period_ms:
+-                time.sleep(max(0, start + args.period_ms / 1000 - time.monotonic()))
++                period = args.period_ms
++                if "TERN_INTERVALS" in os.environ:
++                    gaps = [int(x) for x in os.environ["TERN_INTERVALS"].split(",")]
++                    if not all(0 <= n <= 1000 for n in gaps):
++                        raise ValueError("invalid input gap")
++                    stats["intervals_ms"] = gaps
++                    period = gaps[(len(delays) - 1) % len(gaps)]
++                time.sleep(max(0, start + period / 1000 - time.monotonic()))
+             else:
+                 time.sleep(args.gap_ms / 1000)

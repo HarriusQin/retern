@@ -1,0 +1,9 @@
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+udp_tx=21439 udp_rx=10183 packets_tx=191 packets_rx=186
+server frames=180 verified=180 input=0 pty=8843 state_bytes=11643 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=45 encode_p95_us=247 ack_p95_ms=41 elapsed_ms=2936 rtt_us=39514 final=ok
+client profile=loss applied=101 stale=43 state=180 vim_echo=false
+udp_tx=35645 udp_rx=9228 packets_tx=195 packets_rx=171
+server frames=180 verified=101 input=0 pty=8843 state_bytes=26543 datagrams=177 reliable_frames=4 streams=1 moved_rows=0 prefix_bytes=16 flushes=0 snapshots=3 repairs=1 encode_p50_us=66 encode_p95_us=1230 ack_p95_ms=244 elapsed_ms=3712 rtt_us=39519 final=ok
+client profile=burst applied=36 stale=30 state=180 vim_echo=false
+udp_tx=37170 udp_rx=8226 packets_tx=195 packets_rx=125
+server frames=180 verified=36 input=0 pty=8843 state_bytes=28528 datagrams=177 reliable_frames=7 streams=1 moved_rows=0 prefix_bytes=28 flushes=0 snapshots=3 repairs=4 encode_p50_us=135 encode_p95_us=1437 ack_p95_ms=245 elapsed_ms=3661 rtt_us=39545 final=ok

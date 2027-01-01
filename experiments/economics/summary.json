@@ -1,0 +1,944 @@
+{
+  "echo": {
+    "envelope_B": 2288,
+    "events": 48,
+    "fused_min_ack": [
+      33,
+      32
+    ],
+    "fused_typical": [
+      34,
+      33
+    ],
+    "native_min_ack": [
+      33,
+      38
+    ],
+    "native_typical": [
+      34,
+      39
+    ],
+    "packet_counts": {
+      "-26": 1,
+      "-27": 2,
+      "-31": 1,
+      "-33": 2,
+      "-38": 23,
+      "-39": 22,
+      "-40": 1,
+      "27": 1,
+      "28": 3,
+      "33": 10,
+      "34": 35,
+      "36": 3
+    },
+    "packets": 104,
+    "total": 3688
+  },
+  "idle": {
+    "fast_equivalent_s": 308.65,
+    "relay-session": {
+      "B_s": 44.3332,
+      "bytes": [
+        1064,
+        1123,
+        951
+      ],
+      "cpu_us_s": 128.58,
+      "packets": [
+        36,
+        38,
+        32
+      ]
+    },
+    "ssh": {
+      "B_s": 0.0,
+      "bytes": [
+        0,
+        0,
+        0
+      ],
+      "cpu_us_s": 0.0,
+      "packets": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "inputs": 1248,
+  "ipv4_scenario": {
+    "claude": {
+      "correct_sign48": true,
+      "eligible_n": [
+        100,
+        null
+      ],
+      "fee": 5051,
+      "relay-session": {
+        "actual48": 32599,
+        "actual_steady48": 8811,
+        "block": 4544,
+        "client_us": 466.0625,
+        "error_pct": 10.82,
+        "exit_udp": 1595,
+        "mac_command_ms": 1130,
+        "open": 22495,
+        "p50_ms": 78.995,
+        "p95_ms": 122.06,
+        "packets16": 60,
+        "per_event": 284.0,
+        "predicted48": 36127,
+        "predicted_steady48": 13632,
+        "pss_kib": 7781,
+        "range16": [
+          3449,
+          4755
+        ],
+        "rx16": 1965,
+        "steady_error_pct": 54.72,
+        "total16": 26202,
+        "tx16": 899
+      },
+      "saving_per_event": 50.75,
+      "ssh": {
+        "actual48": 29292,
+        "actual_steady48": 12460,
+        "block": 5356,
+        "client_us": 251.9375,
+        "error_pct": 14.41,
+        "exit_udp": null,
+        "mac_command_ms": 1090,
+        "open": 17444,
+        "p50_ms": 80.85,
+        "p95_ms": 149.45,
+        "packets16": 63,
+        "per_event": 334.75,
+        "predicted48": 33512,
+        "predicted_steady48": 16068,
+        "pss_kib": 7478,
+        "range16": [
+          5084,
+          6656
+        ],
+        "rx16": 2176,
+        "steady_error_pct": 28.96,
+        "total16": 22800,
+        "tx16": 660
+      },
+      "steady_pct": -15.16
+    },
+    "codex": {
+      "correct_sign48": true,
+      "eligible_n": [
+        8,
+        null
+      ],
+      "fee": 3788,
+      "relay-session": {
+        "actual48": 27529,
+        "actual_steady48": 6639,
+        "block": 2473,
+        "client_us": 378.8125,
+        "error_pct": 3.52,
+        "exit_udp": 2447,
+        "mac_command_ms": 890,
+        "open": 21080,
+        "p50_ms": 73.805,
+        "p95_ms": 119.12,
+        "packets16": 38,
+        "per_event": 154.5625,
+        "predicted48": 28499,
+        "predicted_steady48": 7419,
+        "pss_kib": 7594,
+        "range16": [
+          2465,
+          2764
+        ],
+        "rx16": 796,
+        "steady_error_pct": 11.75,
+        "total16": 23545,
+        "tx16": 613
+      },
+      "saving_per_event": 521.4375,
+      "ssh": {
+        "actual48": 51040,
+        "actual_steady48": 31812,
+        "block": 10816,
+        "client_us": 357.5,
+        "error_pct": -2.55,
+        "exit_udp": null,
+        "mac_command_ms": 790,
+        "open": 17292,
+        "p50_ms": 79.29,
+        "p95_ms": 194.02,
+        "packets16": 129,
+        "per_event": 676.0,
+        "predicted48": 49740,
+        "predicted_steady48": 32448,
+        "pss_kib": 7197,
+        "range16": [
+          10624,
+          11516
+        ],
+        "rx16": 5168,
+        "steady_error_pct": 2.0,
+        "total16": 28808,
+        "tx16": 576
+      },
+      "steady_pct": -77.14
+    },
+    "echo": {
+      "correct_sign48": true,
+      "eligible_n": [
+        135,
+        null
+      ],
+      "fee": 8352,
+      "relay-session": {
+        "actual48": 25620,
+        "actual_steady48": 6725,
+        "block": 2158,
+        "client_us": 361.1875,
+        "error_pct": -0.79,
+        "exit_udp": 521,
+        "mac_command_ms": 110,
+        "open": 18944,
+        "p50_ms": 74.97,
+        "p95_ms": 104.65,
+        "packets16": 34,
+        "per_event": 134.875,
+        "predicted48": 25418,
+        "predicted_steady48": 6474,
+        "pss_kib": 7146,
+        "range16": [
+          2112,
+          2330
+        ],
+        "rx16": 638,
+        "steady_error_pct": -3.73,
+        "total16": 21056,
+        "tx16": 571
+      },
+      "saving_per_event": 62.125,
+      "ssh": {
+        "actual48": 19848,
+        "actual_steady48": 9296,
+        "block": 3152,
+        "client_us": 174.375,
+        "error_pct": 1.01,
+        "exit_udp": null,
+        "mac_command_ms": 30,
+        "open": 10592,
+        "p50_ms": 73.38,
+        "p95_ms": 113.83,
+        "packets16": 50,
+        "per_event": 197.0,
+        "predicted48": 20048,
+        "predicted_steady48": 9456,
+        "pss_kib": 6792,
+        "range16": [
+          3152,
+          3388
+        ],
+        "rx16": 576,
+        "steady_error_pct": 1.72,
+        "total16": 13744,
+        "tx16": 576
+      },
+      "steady_pct": -31.54
+    },
+    "nvim": {
+      "correct_sign48": true,
+      "eligible_n": [
+        1,
+        null
+      ],
+      "fee": -3823,
+      "relay-session": {
+        "actual48": 28072,
+        "actual_steady48": 6584,
+        "block": 2350,
+        "client_us": 486.5625,
+        "error_pct": 1.62,
+        "exit_udp": 884,
+        "mac_command_ms": 150,
+        "open": 21477,
+        "p50_ms": 67.21,
+        "p95_ms": 89.36,
+        "packets16": 34,
+        "per_event": 146.875,
+        "predicted48": 28527,
+        "predicted_steady48": 7050,
+        "pss_kib": 7852,
+        "range16": [
+          2350,
+          2400
+        ],
+        "rx16": 820,
+        "steady_error_pct": 7.08,
+        "total16": 23827,
+        "tx16": 578
+      },
+      "saving_per_event": 177.625,
+      "ssh": {
+        "actual48": 40128,
+        "actual_steady48": 15176,
+        "block": 5192,
+        "client_us": 213.3125,
+        "error_pct": 1.86,
+        "exit_udp": null,
+        "mac_command_ms": 60,
+        "open": 25300,
+        "p50_ms": 78.48,
+        "p95_ms": 127.99,
+        "packets16": 49,
+        "per_event": 324.5,
+        "predicted48": 40876,
+        "predicted_steady48": 15576,
+        "pss_kib": 7187,
+        "range16": [
+          5192,
+          5232
+        ],
+        "rx16": 2656,
+        "steady_error_pct": 2.64,
+        "total16": 30492,
+        "tx16": 576
+      },
+      "steady_pct": -54.74
+    },
+    "paste": {
+      "correct_sign48": true,
+      "eligible_n": [
+        86,
+        null
+      ],
+      "fee": 9621,
+      "relay-session": {
+        "actual48": 29258,
+        "actual_steady48": 9027,
+        "block": 3020,
+        "client_us": 478.75,
+        "error_pct": -0.06,
+        "exit_udp": 521,
+        "mac_command_ms": 120,
+        "open": 20181,
+        "p50_ms": 70.665,
+        "p95_ms": 110.86,
+        "packets16": 34,
+        "per_event": 188.75,
+        "predicted48": 29241,
+        "predicted_steady48": 9060,
+        "pss_kib": 7082,
+        "range16": [
+          3016,
+          3067
+        ],
+        "rx16": 673,
+        "steady_error_pct": 0.37,
+        "total16": 23248,
+        "tx16": 1393
+      },
+      "saving_per_event": 112.25,
+      "ssh": {
+        "actual48": 24848,
+        "actual_steady48": 14288,
+        "block": 4816,
+        "client_us": 184.375,
+        "error_pct": 0.64,
+        "exit_udp": null,
+        "mac_command_ms": 30,
+        "open": 10560,
+        "p50_ms": 74.535,
+        "p95_ms": 121.74,
+        "packets16": 50,
+        "per_event": 301.0,
+        "predicted48": 25008,
+        "predicted_steady48": 14448,
+        "pss_kib": 6838,
+        "range16": [
+          4816,
+          4816
+        ],
+        "rx16": 1472,
+        "steady_error_pct": 1.12,
+        "total16": 15376,
+        "tx16": 1344
+      },
+      "steady_pct": -37.29
+    },
+    "scroll": {
+      "correct_sign48": true,
+      "eligible_n": [
+        5,
+        null
+      ],
+      "fee": 8292,
+      "first_screen": {
+        "eligible_n": [
+          5,
+          null
+        ],
+        "error_pct": -0.07,
+        "fixed_estimate": 1753,
+        "modes": [
+          34,
+          150
+        ],
+        "slope": 240,
+        "steady48": 13273
+      },
+      "relay-session": {
+        "actual48": 33519,
+        "actual_steady48": 13282,
+        "block": 5593,
+        "client_us": 657.3125,
+        "error_pct": 6.42,
+        "exit_udp": 571,
+        "mac_command_ms": 130,
+        "open": 18892,
+        "p50_ms": 72.985,
+        "p95_ms": 114.62,
+        "packets16": 36,
+        "per_event": 349.5625,
+        "predicted48": 35671,
+        "predicted_steady48": 16779,
+        "pss_kib": 7602,
+        "range16": [
+          5592,
+          5757
+        ],
+        "rx16": 3984,
+        "steady_error_pct": 26.33,
+        "total16": 24536,
+        "tx16": 601
+      },
+      "saving_per_event": 2055.1875,
+      "ssh": {
+        "actual48": 126772,
+        "actual_steady48": 116172,
+        "block": 38476,
+        "client_us": 422.375,
+        "error_pct": -0.59,
+        "exit_udp": null,
+        "mac_command_ms": 30,
+        "open": 10600,
+        "p50_ms": 79.26,
+        "p95_ms": 119.82,
+        "packets16": 81,
+        "per_event": 2404.75,
+        "predicted48": 126028,
+        "predicted_steady48": 115428,
+        "pss_kib": 6683,
+        "range16": [
+          38360,
+          38516
+        ],
+        "rx16": 34660,
+        "steady_error_pct": -0.64,
+        "total16": 49076,
+        "tx16": 576
+      },
+      "steady_pct": -85.46
+    }
+  },
+  "payload": {
+    "claude": {
+      "correct_sign48": true,
+      "eligible_n": [],
+      "fee": 7155,
+      "relay-session": {
+        "actual48": 27195,
+        "actual_steady48": 4919,
+        "block": 2864,
+        "client_us": 466.0625,
+        "error_pct": 8.96,
+        "exit_udp": 895,
+        "mac_command_ms": 1130,
+        "open": 21039,
+        "p50_ms": 78.995,
+        "p95_ms": 122.06,
+        "packets16": 60,
+        "per_event": 179.0,
+        "predicted48": 29631,
+        "predicted_steady48": 8592,
+        "pss_kib": 7781,
+        "range16": [
+          2021,
+          2935
+        ],
+        "rx16": 1965,
+        "steady_error_pct": 74.67,
+        "total16": 23060,
+        "tx16": 899
+      },
+      "saving_per_event": -1.75,
+      "ssh": {
+        "actual48": 19852,
+        "actual_steady48": 6420,
+        "block": 2836,
+        "client_us": 251.9375,
+        "error_pct": 12.79,
+        "exit_udp": null,
+        "mac_command_ms": 1090,
+        "open": 13884,
+        "p50_ms": 80.85,
+        "p95_ms": 149.45,
+        "packets16": 63,
+        "per_event": 177.25,
+        "predicted48": 22392,
+        "predicted_steady48": 8508,
+        "pss_kib": 7478,
+        "range16": [
+          2644,
+          3856
+        ],
+        "rx16": 2176,
+        "steady_error_pct": 32.52,
+        "total16": 16720,
+        "tx16": 660
+      },
+      "steady_pct": 0.99
+    },
+    "codex": {
+      "correct_sign48": true,
+      "eligible_n": [
+        23,
+        null
+      ],
+      "fee": 6200,
+      "relay-session": {
+        "actual48": 23609,
+        "actual_steady48": 3783,
+        "block": 1409,
+        "client_us": 378.8125,
+        "error_pct": 2.33,
+        "exit_udp": 1579,
+        "mac_command_ms": 890,
+        "open": 19932,
+        "p50_ms": 73.805,
+        "p95_ms": 119.12,
+        "packets16": 38,
+        "per_event": 88.0625,
+        "predicted48": 24159,
+        "predicted_steady48": 4227,
+        "pss_kib": 7594,
+        "range16": [
+          1401,
+          1588
+        ],
+        "rx16": 796,
+        "steady_error_pct": 11.74,
+        "total16": 21333,
+        "tx16": 613
+      },
+      "saving_per_event": 270.9375,
+      "ssh": {
+        "actual48": 31560,
+        "actual_steady48": 17132,
+        "block": 5744,
+        "client_us": 357.5,
+        "error_pct": -1.89,
+        "exit_udp": null,
+        "mac_command_ms": 790,
+        "open": 13732,
+        "p50_ms": 79.29,
+        "p95_ms": 194.02,
+        "packets16": 129,
+        "per_event": 359.0,
+        "predicted48": 30964,
+        "predicted_steady48": 17232,
+        "pss_kib": 7197,
+        "range16": [
+          5656,
+          6036
+        ],
+        "rx16": 5168,
+        "steady_error_pct": 0.58,
+        "total16": 19768,
+        "tx16": 576
+      },
+      "steady_pct": -75.47
+    },
+    "echo": {
+      "correct_sign48": true,
+      "eligible_n": [],
+      "fee": 9172,
+      "relay-session": {
+        "actual48": 21700,
+        "actual_steady48": 3757,
+        "block": 1206,
+        "client_us": 361.1875,
+        "error_pct": -0.54,
+        "exit_udp": 297,
+        "mac_command_ms": 110,
+        "open": 17964,
+        "p50_ms": 74.97,
+        "p95_ms": 104.65,
+        "packets16": 34,
+        "per_event": 75.375,
+        "predicted48": 21582,
+        "predicted_steady48": 3618,
+        "pss_kib": 7146,
+        "range16": [
+          1188,
+          1294
+        ],
+        "rx16": 638,
+        "steady_error_pct": -3.7,
+        "total16": 19152,
+        "tx16": 571
+      },
+      "saving_per_event": -3.375,
+      "ssh": {
+        "actual48": 12248,
+        "actual_steady48": 3456,
+        "block": 1152,
+        "client_us": 174.375,
+        "error_pct": 0.0,
+        "exit_udp": null,
+        "mac_command_ms": 30,
+        "open": 8792,
+        "p50_ms": 73.38,
+        "p95_ms": 113.83,
+        "packets16": 50,
+        "per_event": 72.0,
+        "predicted48": 12248,
+        "predicted_steady48": 3456,
+        "pss_kib": 6792,
+        "range16": [
+          1152,
+          1188
+        ],
+        "rx16": 576,
+        "steady_error_pct": 0.0,
+        "total16": 9944,
+        "tx16": 576
+      },
+      "steady_pct": 4.69
+    },
+    "nvim": {
+      "correct_sign48": true,
+      "eligible_n": [
+        1,
+        null
+      ],
+      "fee": -2227,
+      "relay-session": {
+        "actual48": 24096,
+        "actual_steady48": 3812,
+        "block": 1398,
+        "client_us": 486.5625,
+        "error_pct": 1.54,
+        "exit_udp": 520,
+        "mac_command_ms": 150,
+        "open": 20273,
+        "p50_ms": 67.21,
+        "p95_ms": 89.36,
+        "packets16": 34,
+        "per_event": 87.375,
+        "predicted48": 24467,
+        "predicted_steady48": 4194,
+        "pss_kib": 7852,
+        "range16": [
+          1398,
+          1420
+        ],
+        "rx16": 820,
+        "steady_error_pct": 10.02,
+        "total16": 21671,
+        "tx16": 578
+      },
+      "saving_per_event": 114.625,
+      "ssh": {
+        "actual48": 31768,
+        "actual_steady48": 9376,
+        "block": 3232,
+        "client_us": 213.3125,
+        "error_pct": 1.35,
+        "exit_udp": null,
+        "mac_command_ms": 60,
+        "open": 22500,
+        "p50_ms": 78.48,
+        "p95_ms": 127.99,
+        "packets16": 49,
+        "per_event": 202.0,
+        "predicted48": 32196,
+        "predicted_steady48": 9696,
+        "pss_kib": 7187,
+        "range16": [
+          3232,
+          3232
+        ],
+        "rx16": 2656,
+        "steady_error_pct": 3.41,
+        "total16": 25732,
+        "tx16": 576
+      },
+      "steady_pct": -56.75
+    },
+    "paste": {
+      "correct_sign48": true,
+      "eligible_n": [
+        222,
+        null
+      ],
+      "fee": 10373,
+      "relay-session": {
+        "actual48": 25366,
+        "actual_steady48": 6171,
+        "block": 2068,
+        "client_us": 478.75,
+        "error_pct": 0.04,
+        "exit_udp": 297,
+        "mac_command_ms": 120,
+        "open": 19173,
+        "p50_ms": 70.665,
+        "p95_ms": 110.86,
+        "packets16": 34,
+        "per_event": 129.25,
+        "predicted48": 25377,
+        "predicted_steady48": 6204,
+        "pss_kib": 7082,
+        "range16": [
+          2064,
+          2087
+        ],
+        "rx16": 673,
+        "steady_error_pct": 0.53,
+        "total16": 21260,
+        "tx16": 1393
+      },
+      "saving_per_event": 46.75,
+      "ssh": {
+        "actual48": 17248,
+        "actual_steady48": 8448,
+        "block": 2816,
+        "client_us": 184.375,
+        "error_pct": 0.0,
+        "exit_udp": null,
+        "mac_command_ms": 30,
+        "open": 8800,
+        "p50_ms": 74.535,
+        "p95_ms": 121.74,
+        "packets16": 50,
+        "per_event": 176.0,
+        "predicted48": 17248,
+        "predicted_steady48": 8448,
+        "pss_kib": 6838,
+        "range16": [
+          2816,
+          2816
+        ],
+        "rx16": 1472,
+        "steady_error_pct": 0.0,
+        "total16": 11616,
+        "tx16": 1344
+      },
+      "steady_pct": -26.56
+    },
+    "scroll": {
+      "correct_sign48": true,
+      "eligible_n": [
+        5,
+        null
+      ],
+      "fee": 9140,
+      "first_screen": {
+        "eligible_n": [
+          6,
+          null
+        ],
+        "error_pct": 0.18,
+        "fixed_estimate": 1641,
+        "modes": [
+          34,
+          150
+        ],
+        "slope": 184,
+        "steady48": 10473
+      },
+      "relay-session": {
+        "actual48": 29655,
+        "actual_steady48": 10454,
+        "block": 4585,
+        "client_us": 657.3125,
+        "error_pct": 6.88,
+        "exit_udp": 319,
+        "mac_command_ms": 130,
+        "open": 17940,
+        "p50_ms": 72.985,
+        "p95_ms": 114.62,
+        "packets16": 36,
+        "per_event": 286.5625,
+        "predicted48": 31695,
+        "predicted_steady48": 13755,
+        "pss_kib": 7602,
+        "range16": [
+          4584,
+          4665
+        ],
+        "rx16": 3984,
+        "steady_error_pct": 31.58,
+        "total16": 22548,
+        "tx16": 601
+      },
+      "saving_per_event": 1915.6875,
+      "ssh": {
+        "actual48": 115132,
+        "actual_steady48": 106332,
+        "block": 35236,
+        "client_us": 422.375,
+        "error_pct": -0.54,
+        "exit_udp": null,
+        "mac_command_ms": 30,
+        "open": 8800,
+        "p50_ms": 79.26,
+        "p95_ms": 119.82,
+        "packets16": 81,
+        "per_event": 2202.25,
+        "predicted48": 114508,
+        "predicted_steady48": 105708,
+        "pss_kib": 6683,
+        "range16": [
+          35200,
+          35236
+        ],
+        "rx16": 34660,
+        "steady_error_pct": -0.59,
+        "total16": 44036,
+        "tx16": 576
+      },
+      "steady_pct": -86.99
+    }
+  },
+  "prior": {
+    "ack": {
+      "fast": {
+        "adaptive": {
+          "bytes": 1111.5,
+          "median_ms": 56.485,
+          "n": 2,
+          "ninth_ms": null,
+          "packets": 33.5
+        },
+        "base": {
+          "bytes": 1155.5,
+          "median_ms": 53.07,
+          "n": 2,
+          "ninth_ms": null,
+          "packets": 35.5
+        },
+        "fixed": {
+          "bytes": 1123.0,
+          "median_ms": 53.34,
+          "n": 2,
+          "ninth_ms": null,
+          "packets": 34.0
+        }
+      },
+      "long": {
+        "adaptive": {
+          "bytes": 4502,
+          "median_ms": 53.1,
+          "n": 1,
+          "ninth_ms": null,
+          "packets": 134
+        },
+        "base": {
+          "bytes": 5829,
+          "median_ms": 53.34,
+          "n": 1,
+          "ninth_ms": null,
+          "packets": 194
+        },
+        "ssh": {
+          "bytes": 4608,
+          "median_ms": 53.45,
+          "n": 1,
+          "ninth_ms": null,
+          "packets": 256
+        }
+      },
+      "loss": {
+        "adaptive": {
+          "bytes": 1478,
+          "median_ms": 52.48,
+          "n": 3,
+          "ninth_ms": 209.19,
+          "packets": 48
+        },
+        "base": {
+          "bytes": 1662,
+          "median_ms": 53.8,
+          "n": 3,
+          "ninth_ms": 236.88,
+          "packets": 56
+        },
+        "fixed": {
+          "bytes": 1352,
+          "median_ms": 54.12,
+          "n": 3,
+          "ninth_ms": 578.79,
+          "packets": 42
+        }
+      },
+      "rows": 48,
+      "slow": {
+        "adaptive": {
+          "bytes": 1203,
+          "median_ms": 58.95,
+          "n": 3,
+          "ninth_ms": null,
+          "packets": 37
+        },
+        "base": {
+          "bytes": 1552,
+          "median_ms": 57.95,
+          "n": 3,
+          "ninth_ms": null,
+          "packets": 52
+        },
+        "fixed": {
+          "bytes": 1108,
+          "median_ms": 61.84,
+          "n": 3,
+          "ninth_ms": null,
+          "packets": 33
+        },
+        "ssh": {
+          "bytes": 1152,
+          "median_ms": 60.09,
+          "n": 3,
+          "ninth_ms": null,
+          "packets": 64
+        }
+      },
+      "udp_windows": 41
+    },
+    "echo": {
+      "rows": 23,
+      "udp_windows": 16
+    },
+    "resume": {
+      "fast": {
+        "resume_ms": 176.905,
+        "resume_udp_B": 13683.5
+      },
+      "full": {
+        "resume_ms": 253.38,
+        "resume_udp_B": 17971.0
+      },
+      "v1": {
+        "resume_ms": 250.70999999999998,
+        "resume_udp_B": 19098.5
+      }
+    },
+    "rtt": {
+      "rows": 50,
+      "udp_windows": 50
+    }
+  },
+  "runs": 54
+}

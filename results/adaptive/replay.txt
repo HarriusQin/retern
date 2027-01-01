@@ -1,0 +1,6 @@
+paint up=true count=1 direct=2521 selected=150
+blank map base=2 reference=141 selected=50
+blank map base=1 reference=153 selected=61
+paint up=false count=2 direct=2418 selected=60
+paint up=true count=5 direct=2119 selected=67
+paint up=false count=1 direct=2084 selected=143

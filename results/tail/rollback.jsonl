@@ -1,0 +1,5 @@
+{"mode": "default", "silence_rollback_ms": null, "first_two_ms": [70.19, 59.59], "verified": true}
+{"mode": "attach", "silence_rollback_ms": 151.36, "first_two_ms": [65.48, 64.29], "verified": true}
+{"mode": "join", "silence_rollback_ms": 151.34, "first_two_ms": [49.92, 50.23], "verified": true}
+{"mode": "fast-attach", "silence_rollback_ms": 151.18, "first_two_ms": [55.17, 50.2], "verified": true}
+{"mode": "fast-join", "silence_rollback_ms": 151.33, "first_two_ms": [50.43, 50.01], "verified": true}

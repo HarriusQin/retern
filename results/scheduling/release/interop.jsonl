@@ -1,0 +1,3 @@
+{"server": "target/release/tern", "client": "target/release/tern", "observed": ["READY", "ONE", "SYNC", "FULL", "TIMEOUT", "EOF"], "verified": true}
+{"server": "target/release/tern", "client": "target/pre-scheduling/tern", "observed": ["READY", "ONE", "SYNC", "FULL", "TIMEOUT", "EOF"], "verified": true}
+{"server": "target/pre-scheduling/tern", "client": "target/release/tern", "observed": ["READY", "ONE", "SYNC", "FULL", "TIMEOUT", "EOF"], "verified": true}

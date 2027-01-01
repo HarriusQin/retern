@@ -1,0 +1,9 @@
+{"app": "echo", "open_ms": 283.17, "open_udp_B": 17886, "resume_ms": 200.6, "resume_udp_B": 13658, "stale_denied": true, "restored_ms": 1125.26, "rotated_after_cut": true}
+{"slots": 2, "open_ms": 302.81, "open_udp_B": 19245, "resume_udp_B": 14934, "rotated_after_cut": true, "independent_close": true}
+{"slots": 2, "open_ms": 443.61, "open_udp_B": 17941, "resume_udp_B": 13719, "recovered_final_screen": true, "independent_close": true}
+{"slots": 2, "expired": true}
+{"case": "masks.1.v4", "mode": "v4", "workload": "masks", "temporal_v4": 1, "uppercase": true, "masked": true, "silent_keys_sent": 72, "combined": 6, "final": "ok"}
+{"case": "echo.2.v4", "mode": "v4", "workload": "echo", "app": "echo", "open_ms": 305.61, "open_udp_B": 18022, "resume_ms": 199.81, "resume_udp_B": 13658, "stale_denied": true, "restored_ms": 1182.0, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}
+{"case": "nvim.3.v4", "mode": "v4", "workload": "nvim", "app": "nvim", "open_ms": 401.34, "open_udp_B": 19939, "resume_ms": 215.15, "resume_udp_B": 15209, "restored_ms": 1194.57, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}
+{"case": "codex.4.v4", "mode": "v4", "workload": "codex", "app": "codex", "open_ms": 850.37, "open_udp_B": 19458, "resume_ms": 328.52, "resume_udp_B": 13948, "restored_ms": 1238.74, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}
+{"case": "claude.5.v4", "mode": "v4", "workload": "claude", "app": "claude", "open_ms": 1996.62, "open_udp_B": 19783, "resume_ms": 206.13, "resume_udp_B": 16533, "restored_ms": 1234.24, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}

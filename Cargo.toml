@@ -1,0 +1,29 @@
+[package]
+name = "retern"
+default-run = "retern"
+description = "ReTern — A Resumable Remote Terminal Protocol"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.96"
+
+[[bin]]
+name = "reternd"
+path = "src/reternd.rs"
+test = false
+bench = false
+
+[dependencies]
+aws-lc-rs = { version = "1.20", default-features = false, features = ["aws-lc-sys"] }
+anyhow = "1"
+ghostty-vt = "=0.9.0"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs"] }
+quinn-proto = { version = "0.11", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "io-util", "sync", "net"] }
+rcgen = "0.14"
+sha2 = "0.10"
+getrandom = "0.4"
+portable-pty = "0.9"
+libc = "0.2"
+zstd = { version = "0.13", default-features = false }
+zeroize = "1"

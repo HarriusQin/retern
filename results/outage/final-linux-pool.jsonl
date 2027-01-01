@@ -1,0 +1,1 @@
+{"client": "linux", "slots": 2, "cut_s": 360.0, "paused": false, "offline_up_B": 170673, "migrate": false, "observed_retry": true, "early_write_verified": true, "restored_ms": 20184.65, "rotated": true, "same_pty": true, "ordered": true, "new_port": true}

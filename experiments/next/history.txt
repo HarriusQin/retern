@@ -1,0 +1,4 @@
+period=2 v4=false updates=2048 bytes=8437 references=0 publish_ns=14680
+period=2 v4=true updates=2048 bytes=8437 references=2046 publish_ns=14306
+period=12 v4=false updates=2048 bytes=112834 references=0 publish_ns=14170
+period=12 v4=true updates=2048 bytes=10908 references=2036 publish_ns=15537

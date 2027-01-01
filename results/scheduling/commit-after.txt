@@ -1,0 +1,3 @@
+commit 96x24 p50_ns=4317 p95_ns=5272
+commit 240x80 p50_ns=14434 p95_ns=22914
+commit 512x256 p50_ns=46843 p95_ns=73406

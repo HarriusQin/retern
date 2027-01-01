@@ -1,0 +1,2 @@
+{"server": "mac", "same_pty": true, "exact_replay": true, "reconnect_ms": 2840.3, "handback": true, "revoked": true, "ordered": true, "cut_count": 2}
+{"server": "linux", "same_pty": true, "handback": true, "revoked": true, "ordered": true, "cut_count": 0}

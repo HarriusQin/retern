@@ -1,0 +1,1227 @@
+{
+  "counts": {
+    "pilot": 6,
+    "main": 63,
+    "tuned": 63,
+    "ab": 16,
+    "loss": 9,
+    "long": 8,
+    "checks": 5,
+    "confirm": 8,
+    "draft": 9,
+    "compat": 3
+  },
+  "main": {
+    "echo.v2": {
+      "opening_B": 18005,
+      "through_window_B": 19217,
+      "steady_B": 1210,
+      "range_B": [
+        1184,
+        1212
+      ],
+      "steady_packets": 34,
+      "p50_ms": 56.53,
+      "p95_ms": 60.96,
+      "client_us": 6121,
+      "pss_KiB": 7193,
+      "mac_command_ms": 110,
+      "echo_pairs": {
+        "interior_intervals": 42,
+        "paired_intervals": 41,
+        "observed_pair_B": {
+          "72": 31,
+          "73": 10
+        },
+        "model_B_with_two_5B_ACKs": 71
+      }
+    },
+    "echo.v3": {
+      "opening_B": 19162,
+      "through_window_B": 20269,
+      "steady_B": 1101,
+      "range_B": [
+        1099,
+        1181
+      ],
+      "steady_packets": 33,
+      "p50_ms": 55.13,
+      "p95_ms": 62.68,
+      "client_us": 6737,
+      "pss_KiB": 7122,
+      "mac_command_ms": 110,
+      "echo_pairs": {
+        "interior_intervals": 42,
+        "paired_intervals": 42,
+        "observed_pair_B": {
+          "66": 27,
+          "67": 15
+        },
+        "model_B_with_two_5B_ACKs": 65
+      },
+      "sum_across_runs": {
+        "combined": 45,
+        "inline_frames": 0,
+        "searches": 3,
+        "skipped": 0,
+        "ref_saved": 0,
+        "search_ns": 6835,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 0
+      }
+    },
+    "echo.ssh": {
+      "opening_B": 8792,
+      "through_window_B": 9944,
+      "steady_B": 1152,
+      "range_B": [
+        1152,
+        1152
+      ],
+      "steady_packets": 50,
+      "p50_ms": 55.8,
+      "p95_ms": 61.62,
+      "client_us": 2945,
+      "pss_KiB": 6769,
+      "mac_command_ms": 30
+    },
+    "paste.v2": {
+      "opening_B": 19159,
+      "through_window_B": 21228,
+      "steady_B": 2069,
+      "range_B": [
+        2062,
+        2657
+      ],
+      "steady_packets": 34,
+      "p50_ms": 53.39,
+      "p95_ms": 59.54,
+      "client_us": 7760,
+      "pss_KiB": 7109,
+      "mac_command_ms": 120
+    },
+    "paste.v3": {
+      "opening_B": 17974,
+      "through_window_B": 20026,
+      "steady_B": 2052,
+      "range_B": [
+        2033,
+        2081
+      ],
+      "steady_packets": 35,
+      "p50_ms": 52.88,
+      "p95_ms": 64.35,
+      "client_us": 7385,
+      "pss_KiB": 7070,
+      "mac_command_ms": 110,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 48,
+        "searches": 51,
+        "skipped": 0,
+        "ref_saved": 2229,
+        "search_ns": 310337,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 48
+      }
+    },
+    "paste.ssh": {
+      "opening_B": 8800,
+      "through_window_B": 11616,
+      "steady_B": 2816,
+      "range_B": [
+        2816,
+        2816
+      ],
+      "steady_packets": 50,
+      "p50_ms": 53.98,
+      "p95_ms": 64.91,
+      "client_us": 3217,
+      "pss_KiB": 6680,
+      "mac_command_ms": 30
+    },
+    "nvim.v2": {
+      "opening_B": 20263,
+      "through_window_B": 21663,
+      "steady_B": 1400,
+      "range_B": [
+        1400,
+        1400
+      ],
+      "steady_packets": 34,
+      "p50_ms": 57.69,
+      "p95_ms": 67.85,
+      "client_us": 8233,
+      "pss_KiB": 7778,
+      "mac_command_ms": 140
+    },
+    "nvim.v3": {
+      "opening_B": 20264,
+      "through_window_B": 21666,
+      "steady_B": 1414,
+      "range_B": [
+        1370,
+        1435
+      ],
+      "steady_packets": 34,
+      "p50_ms": 53.86,
+      "p95_ms": 58.85,
+      "client_us": 8023,
+      "pss_KiB": 7864,
+      "mac_command_ms": 140,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 51,
+        "searches": 44,
+        "skipped": 16,
+        "ref_saved": 98,
+        "search_ns": 196663,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 23
+      }
+    },
+    "nvim.ssh": {
+      "opening_B": 22572,
+      "through_window_B": 25804,
+      "steady_B": 3232,
+      "range_B": [
+        3232,
+        3232
+      ],
+      "steady_packets": 50,
+      "p50_ms": 54.89,
+      "p95_ms": 65.17,
+      "client_us": 3657,
+      "pss_KiB": 6982,
+      "mac_command_ms": 60
+    },
+    "scroll.v2": {
+      "opening_B": 19160,
+      "through_window_B": 23745,
+      "steady_B": 4585,
+      "range_B": [
+        4585,
+        4585
+      ],
+      "steady_packets": 36,
+      "p50_ms": 53.68,
+      "p95_ms": 64.77,
+      "client_us": 10393,
+      "pss_KiB": 7681,
+      "mac_command_ms": 130
+    },
+    "scroll.v3": {
+      "opening_B": 19164,
+      "through_window_B": 23749,
+      "steady_B": 4585,
+      "range_B": [
+        4585,
+        4884
+      ],
+      "steady_packets": 36,
+      "p50_ms": 53.81,
+      "p95_ms": 64.46,
+      "client_us": 10271,
+      "pss_KiB": 7870,
+      "mac_command_ms": 130,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 0,
+        "searches": 32,
+        "skipped": 19,
+        "ref_saved": 0,
+        "search_ns": 171667,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 1,
+        "references": 0
+      }
+    },
+    "scroll.ssh": {
+      "opening_B": 8800,
+      "through_window_B": 43964,
+      "steady_B": 35164,
+      "range_B": [
+        35092,
+        35344
+      ],
+      "steady_packets": 84,
+      "p50_ms": 64.27,
+      "p95_ms": 77.55,
+      "client_us": 7630,
+      "pss_KiB": 6703,
+      "mac_command_ms": 30
+    },
+    "codex.v2": {
+      "opening_B": 18653,
+      "through_window_B": 20044,
+      "steady_B": 1391,
+      "range_B": [
+        1389,
+        1391
+      ],
+      "steady_packets": 37,
+      "p50_ms": 57.01,
+      "p95_ms": 67.15,
+      "client_us": 6961,
+      "pss_KiB": 7764,
+      "mac_command_ms": 860
+    },
+    "codex.v3": {
+      "opening_B": 19878,
+      "through_window_B": 21183,
+      "steady_B": 1305,
+      "range_B": [
+        1304,
+        1316
+      ],
+      "steady_packets": 37,
+      "p50_ms": 61.83,
+      "p95_ms": 75.86,
+      "client_us": 7030,
+      "pss_KiB": 7766,
+      "mac_command_ms": 870,
+      "sum_across_runs": {
+        "combined": 42,
+        "inline_frames": 5,
+        "searches": 28,
+        "skipped": 0,
+        "ref_saved": 0,
+        "search_ns": 77878,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 4,
+        "references": 0
+      }
+    },
+    "codex.ssh": {
+      "opening_B": 13840,
+      "through_window_B": 19788,
+      "steady_B": 5932,
+      "range_B": [
+        5808,
+        5948
+      ],
+      "steady_packets": 133,
+      "p50_ms": 56.97,
+      "p95_ms": 67.21,
+      "client_us": 7640,
+      "pss_KiB": 7363,
+      "mac_command_ms": 770
+    },
+    "claude.v2": {
+      "opening_B": 21063,
+      "through_window_B": 23321,
+      "steady_B": 1907,
+      "range_B": [
+        1614,
+        2928
+      ],
+      "steady_packets": 51,
+      "p50_ms": 59.36,
+      "p95_ms": 78.53,
+      "client_us": 9053,
+      "pss_KiB": 7790,
+      "mac_command_ms": 1070
+    },
+    "claude.v3": {
+      "opening_B": 19876,
+      "through_window_B": 21637,
+      "steady_B": 1761,
+      "range_B": [
+        1725,
+        2939
+      ],
+      "steady_packets": 48,
+      "p50_ms": 58.89,
+      "p95_ms": 80.19,
+      "client_us": 9332,
+      "pss_KiB": 7818,
+      "mac_command_ms": 1100,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 40,
+        "searches": 73,
+        "skipped": 8,
+        "ref_saved": 132,
+        "search_ns": 327168,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 36
+      }
+    },
+    "claude.ssh": {
+      "opening_B": 13660,
+      "through_window_B": 16552,
+      "steady_B": 2892,
+      "range_B": [
+        2504,
+        3496
+      ],
+      "steady_packets": 63,
+      "p50_ms": 61.16,
+      "p95_ms": 80.12,
+      "client_us": 4758,
+      "pss_KiB": 7427,
+      "mac_command_ms": 1050
+    },
+    "clear.v2": {
+      "opening_B": 17959,
+      "through_window_B": 19361,
+      "steady_B": 1402,
+      "range_B": [
+        1402,
+        1423
+      ],
+      "steady_packets": 34,
+      "p50_ms": 54.41,
+      "p95_ms": 67.89,
+      "client_us": 13945,
+      "pss_KiB": 7650,
+      "mac_command_ms": 110
+    },
+    "clear.v3": {
+      "opening_B": 19159,
+      "through_window_B": 20531,
+      "steady_B": 1372,
+      "range_B": [
+        1372,
+        1723
+      ],
+      "steady_packets": 34,
+      "p50_ms": 58.83,
+      "p95_ms": 73.68,
+      "client_us": 15512,
+      "pss_KiB": 7793,
+      "mac_command_ms": 120,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 44,
+        "searches": 51,
+        "skipped": 0,
+        "ref_saved": 2682,
+        "search_ns": 485044,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 1,
+        "references": 40
+      }
+    },
+    "clear.ssh": {
+      "opening_B": 8800,
+      "through_window_B": 28916,
+      "steady_B": 20116,
+      "range_B": [
+        20116,
+        20188
+      ],
+      "steady_packets": 67,
+      "p50_ms": 60.45,
+      "p95_ms": 71.18,
+      "client_us": 6622,
+      "pss_KiB": 6790,
+      "mac_command_ms": 30
+    }
+  },
+  "tuned": {
+    "echo.v2": {
+      "opening_B": 18135,
+      "through_window_B": 19346,
+      "steady_B": 1192,
+      "range_B": [
+        1189,
+        1211
+      ],
+      "steady_packets": 33,
+      "p50_ms": 54.8,
+      "p95_ms": 64.73,
+      "client_us": 6313,
+      "pss_KiB": 7190,
+      "mac_command_ms": 120,
+      "echo_pairs": {
+        "interior_intervals": 42,
+        "paired_intervals": 41,
+        "observed_pair_B": {
+          "72": 22,
+          "73": 19
+        },
+        "model_B_with_two_5B_ACKs": 71
+      }
+    },
+    "echo.v3": {
+      "opening_B": 18176,
+      "through_window_B": 19305,
+      "steady_B": 1121,
+      "range_B": [
+        1096,
+        1341
+      ],
+      "steady_packets": 34,
+      "p50_ms": 57.91,
+      "p95_ms": 63.56,
+      "client_us": 6140,
+      "pss_KiB": 7189,
+      "mac_command_ms": 120,
+      "echo_pairs": {
+        "interior_intervals": 42,
+        "paired_intervals": 40,
+        "observed_pair_B": {
+          "60": 1,
+          "65": 1,
+          "66": 28,
+          "67": 10
+        },
+        "model_B_with_two_5B_ACKs": 65
+      },
+      "sum_across_runs": {
+        "combined": 45,
+        "inline_frames": 0,
+        "searches": 3,
+        "skipped": 0,
+        "ref_saved": 0,
+        "search_ns": 6083,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 0
+      }
+    },
+    "echo.ssh": {
+      "opening_B": 8792,
+      "through_window_B": 9944,
+      "steady_B": 1152,
+      "range_B": [
+        1152,
+        1152
+      ],
+      "steady_packets": 50,
+      "p50_ms": 55.82,
+      "p95_ms": 65.71,
+      "client_us": 2913,
+      "pss_KiB": 6615,
+      "mac_command_ms": 40
+    },
+    "paste.v2": {
+      "opening_B": 19165,
+      "through_window_B": 21229,
+      "steady_B": 2064,
+      "range_B": [
+        2063,
+        2065
+      ],
+      "steady_packets": 34,
+      "p50_ms": 54.25,
+      "p95_ms": 60.44,
+      "client_us": 6857,
+      "pss_KiB": 7105,
+      "mac_command_ms": 120
+    },
+    "paste.v3": {
+      "opening_B": 17968,
+      "through_window_B": 20000,
+      "steady_B": 2032,
+      "range_B": [
+        2031,
+        2055
+      ],
+      "steady_packets": 34,
+      "p50_ms": 52.79,
+      "p95_ms": 57.84,
+      "client_us": 7036,
+      "pss_KiB": 7217,
+      "mac_command_ms": 110,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 48,
+        "searches": 51,
+        "skipped": 0,
+        "ref_saved": 2229,
+        "search_ns": 266914,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 48
+      }
+    },
+    "paste.ssh": {
+      "opening_B": 8800,
+      "through_window_B": 11616,
+      "steady_B": 2816,
+      "range_B": [
+        2816,
+        2816
+      ],
+      "steady_packets": 50,
+      "p50_ms": 58.21,
+      "p95_ms": 63.62,
+      "client_us": 2960,
+      "pss_KiB": 6857,
+      "mac_command_ms": 30
+    },
+    "nvim.v2": {
+      "opening_B": 19061,
+      "through_window_B": 20493,
+      "steady_B": 1421,
+      "range_B": [
+        1400,
+        1517
+      ],
+      "steady_packets": 35,
+      "p50_ms": 58.2,
+      "p95_ms": 68.82,
+      "client_us": 8804,
+      "pss_KiB": 7790,
+      "mac_command_ms": 150
+    },
+    "nvim.v3": {
+      "opening_B": 19082,
+      "through_window_B": 20452,
+      "steady_B": 1370,
+      "range_B": [
+        1370,
+        1370
+      ],
+      "steady_packets": 34,
+      "p50_ms": 53.66,
+      "p95_ms": 59.89,
+      "client_us": 7716,
+      "pss_KiB": 7786,
+      "mac_command_ms": 140,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 51,
+        "searches": 60,
+        "skipped": 0,
+        "ref_saved": 186,
+        "search_ns": 371587,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 39
+      }
+    },
+    "nvim.ssh": {
+      "opening_B": 22464,
+      "through_window_B": 25696,
+      "steady_B": 3232,
+      "range_B": [
+        3232,
+        3304
+      ],
+      "steady_packets": 50,
+      "p50_ms": 55.82,
+      "p95_ms": 74.25,
+      "client_us": 3374,
+      "pss_KiB": 7039,
+      "mac_command_ms": 60
+    },
+    "scroll.v2": {
+      "opening_B": 19194,
+      "through_window_B": 23779,
+      "steady_B": 4585,
+      "range_B": [
+        4585,
+        4606
+      ],
+      "steady_packets": 36,
+      "p50_ms": 57.75,
+      "p95_ms": 72.49,
+      "client_us": 10229,
+      "pss_KiB": 7666,
+      "mac_command_ms": 130
+    },
+    "scroll.v3": {
+      "opening_B": 17965,
+      "through_window_B": 22569,
+      "steady_B": 4585,
+      "range_B": [
+        4585,
+        4606
+      ],
+      "steady_packets": 36,
+      "p50_ms": 60.99,
+      "p95_ms": 64.21,
+      "client_us": 9816,
+      "pss_KiB": 7738,
+      "mac_command_ms": 130,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 0,
+        "searches": 27,
+        "skipped": 24,
+        "ref_saved": 0,
+        "search_ns": 124960,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 0,
+        "references": 0
+      }
+    },
+    "scroll.ssh": {
+      "opening_B": 8800,
+      "through_window_B": 43964,
+      "steady_B": 35164,
+      "range_B": [
+        35056,
+        35164
+      ],
+      "steady_packets": 76,
+      "p50_ms": 61.55,
+      "p95_ms": 73.41,
+      "client_us": 7871,
+      "pss_KiB": 6699,
+      "mac_command_ms": 30
+    },
+    "codex.v2": {
+      "opening_B": 18638,
+      "through_window_B": 20038,
+      "steady_B": 1391,
+      "range_B": [
+        1389,
+        1420
+      ],
+      "steady_packets": 37,
+      "p50_ms": 58.41,
+      "p95_ms": 67.09,
+      "client_us": 6140,
+      "pss_KiB": 7786,
+      "mac_command_ms": 860
+    },
+    "codex.v3": {
+      "opening_B": 19816,
+      "through_window_B": 21143,
+      "steady_B": 1327,
+      "range_B": [
+        1306,
+        1333
+      ],
+      "steady_packets": 38,
+      "p50_ms": 56.24,
+      "p95_ms": 67.52,
+      "client_us": 6627,
+      "pss_KiB": 7809,
+      "mac_command_ms": 870,
+      "sum_across_runs": {
+        "combined": 42,
+        "inline_frames": 4,
+        "searches": 28,
+        "skipped": 0,
+        "ref_saved": 0,
+        "search_ns": 75250,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 4,
+        "references": 0
+      }
+    },
+    "codex.ssh": {
+      "opening_B": 13756,
+      "through_window_B": 19580,
+      "steady_B": 5860,
+      "range_B": [
+        5816,
+        5932
+      ],
+      "steady_packets": 130,
+      "p50_ms": 59.3,
+      "p95_ms": 73.24,
+      "client_us": 6656,
+      "pss_KiB": 7177,
+      "mac_command_ms": 780
+    },
+    "claude.v2": {
+      "opening_B": 22090,
+      "through_window_B": 24933,
+      "steady_B": 3065,
+      "range_B": [
+        1787,
+        3104
+      ],
+      "steady_packets": 61,
+      "p50_ms": 62.44,
+      "p95_ms": 78.72,
+      "client_us": 9865,
+      "pss_KiB": 7725,
+      "mac_command_ms": 1140
+    },
+    "claude.v3": {
+      "opening_B": 20398,
+      "through_window_B": 24137,
+      "steady_B": 3098,
+      "range_B": [
+        1693,
+        4251
+      ],
+      "steady_packets": 65,
+      "p50_ms": 62.57,
+      "p95_ms": 114.85,
+      "client_us": 11370,
+      "pss_KiB": 7848,
+      "mac_command_ms": 1150,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 36,
+        "searches": 72,
+        "skipped": 17,
+        "ref_saved": 72,
+        "search_ns": 259287,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 5,
+        "references": 20
+      }
+    },
+    "claude.ssh": {
+      "opening_B": 13372,
+      "through_window_B": 16656,
+      "steady_B": 3284,
+      "range_B": [
+        2836,
+        3464
+      ],
+      "steady_packets": 66,
+      "p50_ms": 59.47,
+      "p95_ms": 78.29,
+      "client_us": 4956,
+      "pss_KiB": 7178,
+      "mac_command_ms": 970
+    },
+    "clear.v2": {
+      "opening_B": 17992,
+      "through_window_B": 19394,
+      "steady_B": 1402,
+      "range_B": [
+        1402,
+        1402
+      ],
+      "steady_packets": 34,
+      "p50_ms": 54.76,
+      "p95_ms": 64.53,
+      "client_us": 14393,
+      "pss_KiB": 7670,
+      "mac_command_ms": 130
+    },
+    "clear.v3": {
+      "opening_B": 19188,
+      "through_window_B": 21170,
+      "steady_B": 1372,
+      "range_B": [
+        1372,
+        1982
+      ],
+      "steady_packets": 34,
+      "p50_ms": 58.87,
+      "p95_ms": 73.82,
+      "client_us": 13360,
+      "pss_KiB": 7646,
+      "mac_command_ms": 130,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 45,
+        "searches": 51,
+        "skipped": 0,
+        "ref_saved": 2816,
+        "search_ns": 613707,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 2,
+        "references": 41
+      }
+    },
+    "clear.ssh": {
+      "opening_B": 8800,
+      "through_window_B": 28916,
+      "steady_B": 20116,
+      "range_B": [
+        20044,
+        20152
+      ],
+      "steady_packets": 64,
+      "p50_ms": 60.98,
+      "p95_ms": 71.06,
+      "client_us": 7527,
+      "pss_KiB": 6433,
+      "mac_command_ms": 30
+    }
+  },
+  "draft": {
+    "claude.v2": {
+      "opening_B": 19877,
+      "through_window_B": 22188,
+      "steady_B": 2324,
+      "range_B": [
+        2206,
+        5047
+      ],
+      "steady_packets": 58,
+      "p50_ms": 65.17,
+      "p95_ms": 113.03,
+      "client_us": 9041,
+      "pss_KiB": 7742,
+      "mac_command_ms": 1070
+    },
+    "claude.v3": {
+      "opening_B": 21103,
+      "through_window_B": 24102,
+      "steady_B": 3171,
+      "range_B": [
+        2300,
+        3272
+      ],
+      "steady_packets": 70,
+      "p50_ms": 64.41,
+      "p95_ms": 98.31,
+      "client_us": 9068,
+      "pss_KiB": 7802,
+      "mac_command_ms": 1090,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 35,
+        "searches": 79,
+        "skipped": 8,
+        "ref_saved": 73,
+        "search_ns": 204757,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 3,
+        "references": 25
+      }
+    },
+    "claude.separate": {
+      "opening_B": 19842,
+      "through_window_B": 21953,
+      "steady_B": 2111,
+      "range_B": [
+        1765,
+        2919
+      ],
+      "steady_packets": 55,
+      "p50_ms": 64.25,
+      "p95_ms": 93.93,
+      "client_us": 9131,
+      "pss_KiB": 7754,
+      "mac_command_ms": 1040,
+      "sum_across_runs": {
+        "combined": 0,
+        "inline_frames": 0,
+        "searches": 82,
+        "skipped": 0,
+        "ref_saved": 138,
+        "search_ns": 345040,
+        "mtu_rescued": 0,
+        "rejections": 0,
+        "risk_refused": 0,
+        "repairs": 3,
+        "references": 38
+      }
+    }
+  },
+  "ab": {
+    "paste.1.v3": {
+      "inline_frames": 32,
+      "saved_B": 41,
+      "repairs": [
+        0,
+        0
+      ],
+      "p95_ms": [
+        54.26,
+        55.16
+      ]
+    },
+    "nvim.1.v3": {
+      "inline_frames": 33,
+      "saved_B": 41,
+      "repairs": [
+        0,
+        0
+      ],
+      "p95_ms": [
+        64.6,
+        61.4
+      ]
+    },
+    "scroll.1.v3": {
+      "inline_frames": 0,
+      "saved_B": -455,
+      "repairs": [
+        1,
+        0
+      ],
+      "p95_ms": [
+        65.45,
+        67.39
+      ]
+    },
+    "clear.1.v3": {
+      "inline_frames": 31,
+      "saved_B": 62,
+      "repairs": [
+        0,
+        0
+      ],
+      "p95_ms": [
+        58.19,
+        62.66
+      ]
+    },
+    "paste.2.v3": {
+      "inline_frames": 32,
+      "saved_B": 85,
+      "repairs": [
+        0,
+        0
+      ],
+      "p95_ms": [
+        69.04,
+        59.34
+      ]
+    },
+    "nvim.2.v3": {
+      "inline_frames": 33,
+      "saved_B": 18,
+      "repairs": [
+        0,
+        0
+      ],
+      "p95_ms": [
+        78.16,
+        64.08
+      ]
+    },
+    "scroll.2.v3": {
+      "inline_frames": 0,
+      "saved_B": -267,
+      "repairs": [
+        1,
+        0
+      ],
+      "p95_ms": [
+        77.06,
+        64.92
+      ]
+    },
+    "clear.2.v3": {
+      "inline_frames": 31,
+      "saved_B": 41,
+      "repairs": [
+        0,
+        0
+      ],
+      "p95_ms": [
+        61.17,
+        58.54
+      ]
+    }
+  },
+  "loss": {
+    "echo.v2": {
+      "dropped_B": 44,
+      "key9_ms": 245.03,
+      "repairs": 0
+    },
+    "echo.v3": {
+      "dropped_B": 32,
+      "key9_ms": 232.56,
+      "repairs": 0
+    },
+    "echo.separate": {
+      "dropped_B": 37,
+      "key9_ms": 294.6,
+      "repairs": 0
+    },
+    "paste.v2": {
+      "dropped_B": 40,
+      "key9_ms": 173.21,
+      "repairs": 1
+    },
+    "paste.v3": {
+      "dropped_B": 38,
+      "key9_ms": 158.36,
+      "repairs": 1
+    },
+    "paste.separate": {
+      "dropped_B": 39,
+      "key9_ms": 167.67,
+      "repairs": 2
+    },
+    "nvim.v2": {
+      "dropped_B": 51,
+      "key9_ms": 168.32,
+      "repairs": 1
+    },
+    "nvim.v3": {
+      "dropped_B": 49,
+      "key9_ms": 173.29,
+      "repairs": 1
+    },
+    "nvim.separate": {
+      "dropped_B": 46,
+      "key9_ms": 152.87,
+      "repairs": 3
+    }
+  },
+  "long": {
+    "echo.v2": {
+      "predicted_3x_B": 3630,
+      "predicted_inner_B": 3527.7,
+      "observed_B": 3522,
+      "inner_B_per_event": 72.43,
+      "skipped": 0,
+      "p95_ms": 68.79
+    },
+    "echo.v3": {
+      "predicted_3x_B": 3303,
+      "predicted_inner_B": 3224.4,
+      "observed_B": 3238,
+      "inner_B_per_event": 66.36,
+      "skipped": 0,
+      "p95_ms": 64.26
+    },
+    "scroll.v2": {
+      "predicted_3x_B": 13755,
+      "predicted_inner_B": 10454.7,
+      "observed_B": 10457,
+      "inner_B_per_event": 183.43,
+      "skipped": 0,
+      "p95_ms": 67.67
+    },
+    "scroll.v3": {
+      "predicted_3x_B": 13755,
+      "predicted_inner_B": 10454.7,
+      "observed_B": 10458,
+      "inner_B_per_event": 183.43,
+      "skipped": 25,
+      "p95_ms": 60.82
+    },
+    "claude.v2": {
+      "predicted_3x_B": 5721,
+      "predicted_inner_B": 5580.1,
+      "observed_B": 5137,
+      "inner_B_per_event": 114.79,
+      "skipped": 0,
+      "p95_ms": 70.27
+    },
+    "claude.v3": {
+      "predicted_3x_B": 5283,
+      "predicted_inner_B": 5121.0,
+      "observed_B": 4273,
+      "inner_B_per_event": 105.0,
+      "skipped": 8,
+      "p95_ms": 70.3
+    },
+    "codex.v2": {
+      "predicted_3x_B": 4173,
+      "predicted_inner_B": 3795.6,
+      "observed_B": 3827,
+      "inner_B_per_event": 75.14,
+      "skipped": 0,
+      "p95_ms": 65.42
+    },
+    "codex.v3": {
+      "predicted_3x_B": 3915,
+      "predicted_inner_B": 3533.6,
+      "observed_B": 3522,
+      "inner_B_per_event": 69.64,
+      "skipped": 0,
+      "p95_ms": 65.2
+    }
+  },
+  "checks": {
+    "masks": {
+      "case": "masks",
+      "mode": "v3",
+      "cost_v3": 1,
+      "uppercase": true,
+      "masked": true,
+      "silent_keys_sent": 72,
+      "combined": 6,
+      "final": "ok"
+    },
+    "cut.echo": {
+      "case": "cut.echo",
+      "mode": "v3",
+      "app": "echo",
+      "open_ms": 262.48,
+      "open_udp_B": 19076,
+      "resume_ms": 184.76,
+      "resume_udp_B": 14855,
+      "stale_denied": true,
+      "restored_ms": 1135.54,
+      "rotated_after_cut": true,
+      "cost_v3": 1,
+      "final": "ok"
+    },
+    "cut.nvim": {
+      "case": "cut.nvim",
+      "mode": "v3",
+      "app": "nvim",
+      "open_ms": 377.8,
+      "open_udp_B": 19975,
+      "resume_ms": 176.05,
+      "resume_udp_B": 15206,
+      "restored_ms": 1186.05,
+      "rotated_after_cut": true,
+      "cost_v3": 1,
+      "final": "ok"
+    },
+    "cut.codex": {
+      "case": "cut.codex",
+      "mode": "v3",
+      "app": "codex",
+      "open_ms": 934.3,
+      "open_udp_B": 19434,
+      "resume_ms": 194.71,
+      "resume_udp_B": 13975,
+      "restored_ms": 1180.29,
+      "rotated_after_cut": true,
+      "cost_v3": 1,
+      "final": "ok"
+    },
+    "cut.claude": {
+      "case": "cut.claude",
+      "mode": "v3",
+      "app": "claude",
+      "open_ms": 1962.82,
+      "open_udp_B": 20771,
+      "resume_ms": 188.9,
+      "resume_udp_B": 14290,
+      "restored_ms": 1195.74,
+      "rotated_after_cut": true,
+      "cost_v3": 1,
+      "final": "ok"
+    }
+  },
+  "confirm_B": {
+    "echo.v3": 1095,
+    "paste.v3": 2031,
+    "nvim.v3": 1623,
+    "scroll.v3": 4606,
+    "codex.v3": 1306,
+    "claude.v3": 1944,
+    "clear.v3": 1393,
+    "claude.v2": 2468
+  }
+}

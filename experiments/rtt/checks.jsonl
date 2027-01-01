@@ -1,0 +1,2 @@
+{"uppercase": true, "masked": true, "silent_keys_sent": 72, "combined": 6, "final": "ok"}
+{"app": "echo", "open_ms": 318.01, "open_udp_B": 17886, "resume_ms": 185.43, "resume_udp_B": 13633, "stale_denied": true, "restored_ms": 1176.26, "rotated_after_cut": true}

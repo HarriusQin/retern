@@ -1,0 +1,136 @@
+--- a/src/session/auth.rs
++++ b/src/session/auth.rs
+@@ -19,7 +19,7 @@
+ pub const PUBLIC: usize = 2 + 32 + 1952;
+ pub const PROOF: usize = PUBLIC + 2 + 64 + 3309;
+ pub const SIGNATURE: usize = PROOF - PUBLIC;
+-const ECHO: &[u8] = b"tern-session/3";
++const ECHO: &[u8] = b"tern-session/2-echo";
+ const HISTORY: &[u8] = b"tern-session/4";
+ const V2: &[u8] = b"tern-session/2";
+ // Keep the underlying display protocol preference. Only upgraded peers
+@@ -38,8 +38,8 @@
+     let enabled = |flag| crate::config::var(flag).is_ok_and(|v| v == "1");
+     with_history(
+         enabled("SESSION_V1"),
+-        enabled("SESSION_V3"),
+-        enabled("SESSION_V4"),
++        true,
++        false,
+     )
+ }
+ fn with_history(legacy: bool, cost: bool, history: bool) -> Vec<Vec<u8>> {
+@@ -97,6 +97,10 @@
+ pub fn retention(c: &quinn::Connection) -> Result<bool> {
+     let wire = selected(c)?;
+     Ok(matches!(wire.as_slice(), RETERN | RETERN_POOL) || wire.ends_with(b"+r"))
++}
++// The historical experiment predates native v3 pricing and inline records.
++pub fn pricing(c: &quinn::Connection) -> Result<bool> {
++    Ok(negotiated(c)? == b"tern-session/3")
+ }
+ fn negotiated(c: &quinn::Connection) -> Result<&'static [u8]> {
+     let wire = selected(c)?;
+@@ -284,7 +288,12 @@
+ fn transport(server: bool, pool: bool) -> Result<Arc<quinn::TransportConfig>> {
+     let mut t = quinn::TransportConfig::default();
+     if server {
+-        link::configure_ack(&mut t, link::ack_delay(V7, link::quick_ack(V7)));
++        let delay = if std::env::var("TERN_ECHO_LONG_ACK").is_ok_and(|v| v == "1") {
++            Some(Duration::from_millis(120))
++        } else {
++            link::ack_delay(V7, link::quick_ack(V7))
++        };
++        link::configure_ack(&mut t, delay);
+     }
+     t.keep_alive_interval(Some(Duration::from_secs(2)));
+     t.max_idle_timeout(Some(IDLE_TIMEOUT.try_into()?));
+@@ -439,7 +448,7 @@
+ 
+ #[test]
+ fn opt_in_requires_both_peers_and_keeps_legacy_fallback() {
+-    let v3: &[u8] = b"tern-session/3";
++    let v3: &[u8] = b"tern-session/2-echo";
+     assert_eq!(offers(false, false), [V2, ALPN]);
+     assert_eq!(offers(true, true), [ALPN]);
+     let find = |a, b| {
+--- a/src/session/frontend.rs
++++ b/src/session/frontend.rs
+@@ -357,7 +357,7 @@
+             out,
+             modern,
+             pooled,
+-            fused.then(|| frames.clone()),
++            auth::pricing(&c)?.then(|| frames.clone()),
+         ));
+         // These futures are owned by this epoch, including partial reads.
+         // Cancelling the connection drops them and all queued publications.
+--- a/src/session/server.rs
++++ b/src/session/server.rs
+@@ -207,7 +207,7 @@
+         let pooled = auth::pooled(&c)?;
+         let modern = !pooled && auth::modern(&c)?;
+         let mut flow = modern.then(|| flow::Tx::new(base));
+-        if auth::echo(&c)?
++        if auth::pricing(&c)?
+             && let Some(f) = &mut flow
+         {
+             f.enable_cost();
+--- a/scripts/bench.py
++++ b/scripts/bench.py
+@@ -333,6 +333,9 @@
+             if not re.fullmatch(r"[0-9a-f]{64}\.[0-9a-f]{64}", pin):
+                 raise RuntimeError("missing client pin")
+             command = setup + 'export TERN_HOME="$work/tern" TERN_SESSION_STATS=1\n'
++            if os.environ.get("TERN_ECHO_LONG_ACK") == "1":
++                command += "export TERN_ECHO_LONG_ACK=1\n"
++                stats["requested_ack_ms"] = 120
+             if args.via == "relay-session1":
+                 command += "export TERN_SESSION_V1=1\n"
+             command += f"{binary} serve-session {shlex.quote(args.ip + ':0')} {pin} --ttl 25 -- {program}"
+@@ -474,6 +477,8 @@
+         time.sleep(0.38)
+         if args.counters:
+             before = meter.snapshot() if meter else counters(tcp_pid)
++            if meter:
++                first = len(meter.lengths)
+             if args.cost:
+                 pids = [p.pid for p in proc]
+ 
+@@ -589,6 +594,7 @@
+             after = meter.snapshot() if meter else counters(tcp_pid)
+             if meter:
+                 stats["udp_meter"] = True
++                stats["lengths"] = meter.lengths[first:].copy()
+                 stats["dropped"] = meter.dropped.copy()
+                 if args.drop_at:
+                     if len(meter.dropped) != 1:
+--- a/scripts/peer.py
++++ b/scripts/peer.py
+@@ -27,6 +27,7 @@
+         self.up = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+         self.up.connect((ip, port))
+         self.counter = ZERO.copy()
++        self.lengths=[]
+         self.lock = threading.Lock()
+         self.stop = threading.Event()
+         self.thread = threading.Thread(target=self.forward, daemon=True)
+@@ -83,6 +84,7 @@
+                     elif addr is None:
+                         continue
+                     with self.lock:
++                        self.lengths.append(len(data) if upload else -len(data))
+                         self.counter["tx" if upload else "rx"] += len(data)
+                         self.counter["packets_up" if upload else "packets_down"] += 1
+                         if self.wait_upload and upload:
+--- a/scripts/session_test.py
++++ b/scripts/session_test.py
+@@ -16,7 +16,7 @@
+ 
+ import drafts
+ 
+-EXE = "target/release/retern"
++EXE = "target/release/tern-echo-lab"
+ 
+ 
+ def identity(home):

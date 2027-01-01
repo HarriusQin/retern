@@ -1,0 +1,10 @@
+row single 96 old_ns=124 new_ns=104 bytes=1
+row pair 96 old_ns=1130 new_ns=42 bytes=11
+row sparse 96 old_ns=2730 new_ns=235 bytes=35
+row ascii 96 old_ns=70523 new_ns=2844 bytes=100
+row styled 96 old_ns=59599 new_ns=3161 bytes=652
+row fill 512 old_ns=2157710 new_ns=1319 bytes=8
+row ascii 512 old_ns=2065934 new_ns=24287 bytes=517
+row mixed 512 old_ns=1996778 new_ns=23416 bytes=155
+row styled 512 old_ns=1781426 new_ns=23598 bytes=3474
+row sparse 512 old_ns=9098 new_ns=849 bytes=65

@@ -1,0 +1,415 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,5 +1,6 @@
+ mod audit;
++mod cadence;
+ mod client;
+ mod config;
+ mod guard;
+ mod link;
+--- a/src/session/server.rs
++++ b/src/session/server.rs
+@@ -95,6 +95,7 @@
+     let allow_inline = fused && !crate::config::var("NO_INLINE").is_ok_and(|v| v == "1");
+     let mut inline_count = 0usize;
+     let mut combined = 0usize;
++    let mut cadence = crate::cadence::Cadence::new(c, fused);
+     let mut stats = Stats {
+         adaptive: true,
+         guarded: true,
+@@ -108,6 +109,7 @@
+     loop {
+         let data = if let Some(due) = acks.due {
+             if Instant::now() >= due || acks.count >= 64 {
++                cadence.sample(c, false);
+                 tx.write_all(&acks.take()).await?;
+                 continue;
+             }
+@@ -123,12 +125,17 @@
+             acks.add(Instant::now());
+             continue;
+         }
++        let mut joined = false;
+         if fused
+             && let Output::Frame(f) = &mut data
+             && f.plan.echo
+             && f.plan.delivery == sender::Delivery::Reliable
+         {
+-            combined += usize::from(acks.pack_echo(&mut f.plan.body));
++            joined = acks.pack_echo(&mut f.plan.body);
++            combined += usize::from(joined);
++        }
++        if matches!(data, Output::Frame(_)) || acks.count > 0 {
++            cadence.sample(c, joined);
+         }
+         let inline = match &data {
+             Output::Frame(f) if allow_inline => {
+@@ -162,6 +169,7 @@
+             }
+             Output::End => {
+                 if trace() {
++                    cadence.report(c);
+                     if fused {
+                         println!("inline_frames={inline_count} combined={combined}");
+                     }
+--- a/scripts/bench.py
++++ b/scripts/bench.py
+@@ -333,6 +333,12 @@
+             if not re.fullmatch(r"[0-9a-f]{64}\.[0-9a-f]{64}", pin):
+                 raise RuntimeError("missing client pin")
+             command = setup + 'export TERN_HOME="$work/tern" TERN_SESSION_STATS=1\n'
++            if "TERN_ACK_POLICY" in os.environ:
++                mode = os.environ["TERN_ACK_POLICY"]
++                if mode not in ("base", "fixed", "adaptive", "timing"):
++                    raise ValueError("unknown ACK policy")
++                command += f"export TERN_ACK_POLICY={mode}\n"
++                stats["ack_policy"] = mode
+             if os.environ.get("TERN_ECHO_LONG_ACK") == "1":
+                 command += "export TERN_ECHO_LONG_ACK=1\n"
+                 stats["requested_ack_ms"] = 120
+@@ -537,7 +543,9 @@
+                 stats["pause_every"] = args.pause_every
+                 time.sleep(1.2)
+             if args.drop_at == len(delays) + 1:
+-                time.sleep(0.45)
++                # Keep the learned cadence active for the loss trial.
++                if "TERN_ACK_POLICY" not in os.environ:
++                    time.sleep(0.45)
+                 meter.arm(args.drop_min_bytes)
+             if args.display in ("predict", "fast"):
+                 probe = peer.PreviewProbe(ch.encode())
+@@ -581,7 +589,13 @@
+                             (time.monotonic() - start) * 1000, 2
+                         )
+             if args.period_ms:
+-                time.sleep(max(0, start + args.period_ms / 1000 - time.monotonic()))
++                active_period = args.period_ms
++                if "TERN_INTERVALS" in os.environ:
++                    pattern = [int(x) for x in os.environ["TERN_INTERVALS"].split(",")]
++                    assert all(0 <= n <= 1000 for n in pattern)
++                    stats["intervals_ms"] = pattern
++                    active_period = pattern[(len(delays) - 1) % len(pattern)]
++                time.sleep(max(0, start + active_period / 1000 - time.monotonic()))
+             else:
+                 time.sleep(args.gap_ms / 1000)
+             if args.drop_at == len(delays):
+--- a/scripts/session_test.py
++++ b/scripts/session_test.py
+@@ -16,7 +16,7 @@
+ 
+ import drafts
+ 
+-EXE = "target/release/tern-echo-lab"
++EXE = "target/release/tern-ack-lab"
+ 
+ 
+ def identity(home):
+--- a/quinn/src/connection.rs
++++ b/quinn/src/connection.rs
+@@ -550,6 +550,24 @@
+         self.0.state.lock("min_rtt").inner.min_rtt()
+     }
+ 
++    /// Update the outgoing request without scheduling a stand-alone packet.
++    pub fn set_interactive_ack_delay(&self, delay: Option<Duration>, repair: bool) {
++        self.0
++            .state
++            .lock("interactive_ack")
++            .inner
++            .set_interactive_ack_delay(delay, repair);
++    }
++
++    /// Return the most recently confirmed peer ACK delay.
++    pub fn confirmed_ack_delay(&self) -> Duration {
++        self.0
++            .state
++            .lock("confirmed_ack")
++            .inner
++            .confirmed_ack_delay()
++    }
++
+     /// Returns connection statistics
+     pub fn stats(&self) -> ConnectionStats {
+         self.0.state.lock("stats").inner.stats()
+--- a/quinn-proto/src/connection/mod.rs
++++ b/quinn-proto/src/connection/mod.rs
+@@ -1296,6 +1296,19 @@
+         stats
+     }
+ 
++    /// Set a per-connection ACK_FREQUENCY request for the next transmit poll.
++    /// None restores the transport policy. Does not change incoming ACK deadlines.
++    pub fn set_interactive_ack_delay(&mut self, delay: Option<Duration>, repair: bool) {
++        self.ack_frequency.repair_armed = repair && delay.is_some();
++        self.ack_frequency.interactive_delay =
++            delay.map(|d| d.clamp(Duration::from_millis(1), Duration::from_millis(150)));
++    }
++
++    /// Most recent ACK_FREQUENCY delay confirmed by the peer.
++    pub fn confirmed_ack_delay(&self) -> Duration {
++        self.ack_frequency.peer_max_ack_delay
++    }
++
+     /// Ping the remote endpoint
+     ///
+     /// Causes an ACK-eliciting packet to be transmitted.
+@@ -1522,7 +1535,9 @@
+                 }
+ 
+                 // Notify ack frequency that a packet was acked, because it might contain an ACK_FREQUENCY frame
+-                self.ack_frequency.on_acked(packet);
++                if space == SpaceId::Data {
++                    self.ack_frequency.on_acked(packet);
++                }
+ 
+                 self.on_packet_acked(now, info);
+             }
+@@ -1774,6 +1789,9 @@
+             );
+ 
+             for &packet in &lost_packets {
++                if pn_space == SpaceId::Data {
++                    self.ack_frequency.on_lost(packet);
++                }
+                 let info = self.spaces[pn_space].take(packet).unwrap(); // safe: lost_packets is populated just above
+                 self.config.qlog_sink.emit_packet_lost(
+                     packet,
+@@ -2751,6 +2769,7 @@
+     ) -> Result<(), TransportError> {
+         let payload = packet.payload.freeze();
+         let mut is_probing_packet = true;
++        let mut peer_probe = false;
+         let mut close = None;
+         let payload_len = payload.len();
+         let mut ack_eliciting = false;
+@@ -2999,6 +3018,7 @@
+                     }
+                 }
+                 Frame::ImmediateAck => {
++                    peer_probe = true;
+                     // This frame can only be sent in the Data space
+                     self.spaces[SpaceId::Data]
+                         .pending_acks
+@@ -3017,6 +3037,34 @@
+             }
+         }
+ 
++        // First apply all ACK ranges, even those after IMMEDIATE_ACK. A peer
++        // probe is a hint, never proof of loss. Transfer ownership of at most
++        // one short uni range, once per extension, keeping original offsets.
++        // CC, pacing, loss detection and packet accounting are unchanged.
++        if peer_probe
++            && self.ack_frequency.repair_armed
++            && self.side.is_server()
++            && remote == self.path.remote
++            && self.path.validated
++            && close.is_none()
++        {
++            let space = &mut self.spaces[SpaceId::Data];
++            let candidate = space
++                .sent_packets
++                .get_mut(&space.largest_ack_eliciting_sent);
++            if let Some(pkt) = candidate.filter(|pkt| {
++                pkt.path_generation == self.path.generation()
++                    && now.saturating_duration_since(pkt.time_sent) >= self.path.rtt.min()
++                    && matches!(pkt.stream_frames.as_slice(), [frame] if
++                        frame.id.dir() == Dir::Uni && !frame.fin &&
++                        (1..=16).contains(&(frame.offsets.end - frame.offsets.start)))
++            }) {
++                self.ack_frequency.repair_armed = false;
++                self.streams.retransmit(pkt.stream_frames.pop().unwrap());
++                self.stats.path.tail_requeues += 1;
++            }
++        }
++
+         let space = &mut self.spaces[SpaceId::Data];
+         if space
+             .pending_acks
+--- a/quinn-proto/src/connection/ack_frequency.rs
++++ b/quinn-proto/src/connection/ack_frequency.rs
+@@ -11,6 +11,12 @@
+     //
+     in_flight_ack_frequency_frame: Option<(u64, Duration)>,
+     next_outgoing_sequence_number: VarInt,
++    // Per-connection opt-in, independent of the endpoint's shared transport config.
++    pub(super) interactive_delay: Option<Duration>,
++    pub(super) repair_armed: bool,
++    // A lost ACK_FREQUENCY might already be in use at the peer.
++    unconfirmed_peak: Duration,
++    retry: bool,
+     pub(super) peer_max_ack_delay: Duration,
+ 
+     //
+@@ -25,6 +31,10 @@
+         Self {
+             in_flight_ack_frequency_frame: None,
+             next_outgoing_sequence_number: VarInt(0),
++            interactive_delay: None,
++            repair_armed: false,
++            unconfirmed_peak: Duration::ZERO,
++            retry: false,
+             peer_max_ack_delay: default_max_ack_delay,
+ 
+             last_ack_frequency_frame: None,
+@@ -43,6 +53,9 @@
+         let min_ack_delay =
+             Duration::from_micros(peer_params.min_ack_delay.map_or(0, |x| x.into()));
+ 
++        if let Some(delay) = self.interactive_delay {
++            return delay.min(Duration::from_millis(150)).max(min_ack_delay);
++        }
+         // Use the peer's max_ack_delay if no custom max_ack_delay was provided in the config
+         let candidate = config.max_ack_delay.unwrap_or(self.peer_max_ack_delay);
+ 
+@@ -60,11 +73,16 @@
+     /// in-flight `max_ack_delay`s (i.e. proposed values that haven't been acknowledged yet, but
+     /// might be already in use by the peer).
+     pub(super) fn max_ack_delay_for_pto(&self) -> Duration {
+-        // Note: we have at most one in-flight ACK_FREQUENCY frame
+-        if let Some((_, max_ack_delay)) = self.in_flight_ack_frequency_frame {
+-            self.peer_max_ack_delay.max(max_ack_delay)
+-        } else {
+-            self.peer_max_ack_delay
++        self.peer_max_ack_delay.max(self.unconfirmed_peak)
++    }
++
++    pub(super) fn on_lost(&mut self, pn: u64) {
++        if self
++            .in_flight_ack_frequency_frame
++            .is_some_and(|(sent, _)| sent == pn)
++        {
++            self.in_flight_ack_frequency_frame = None;
++            self.retry = true;
+         }
+     }
+ 
+@@ -84,7 +102,7 @@
+         config: &AckFrequencyConfig,
+         peer_params: &TransportParameters,
+     ) -> bool {
+-        if self.next_outgoing_sequence_number.0 == 0 {
++        if self.retry || self.next_outgoing_sequence_number.0 == 0 {
+             // Always send at startup
+             return true;
+         }
+@@ -98,6 +116,8 @@
+ 
+     /// Notifies the [`AckFrequencyState`] that a packet containing an ACK_FREQUENCY frame was sent
+     pub(super) fn ack_frequency_sent(&mut self, pn: u64, requested_max_ack_delay: Duration) {
++        self.retry = false;
++        self.unconfirmed_peak = self.unconfirmed_peak.max(requested_max_ack_delay);
+         self.in_flight_ack_frequency_frame = Some((pn, requested_max_ack_delay));
+     }
+ 
+@@ -107,6 +127,7 @@
+             Some((number, requested_max_ack_delay)) if number == pn => {
+                 self.in_flight_ack_frequency_frame = None;
+                 self.peer_max_ack_delay = requested_max_ack_delay;
++                self.unconfirmed_peak = Duration::ZERO;
+             }
+             _ => {}
+         }
+@@ -165,6 +186,46 @@
+     use crate::Side;
+ 
+     #[test]
++    fn late_ack_cannot_lower_the_pto_of_an_unconfirmed_request() {
++        let base = Duration::from_millis(40);
++        let long = Duration::from_millis(125);
++        let mut state = AckFrequencyState::new(base);
++        state.ack_frequency_sent(8, long);
++        state.ack_frequency_sent(9, base);
++        state.on_acked(8);
++        assert_eq!(state.max_ack_delay_for_pto(), long);
++        state.on_lost(9);
++        assert!(state.retry);
++        assert_eq!(state.max_ack_delay_for_pto(), long);
++        state.ack_frequency_sent(10, base);
++        state.on_acked(9);
++        assert_eq!(state.max_ack_delay_for_pto(), long);
++        state.on_acked(10);
++        assert_eq!(state.max_ack_delay_for_pto(), base);
++        assert!(!state.retry);
++    }
++
++    #[test]
++    fn extension_is_opt_in_bounded_and_respects_peer_minimum() {
++        let base = Duration::from_millis(40);
++        let mut state = AckFrequencyState::new(base);
++        let config = AckFrequencyConfig::default();
++        let mut params = TransportParameters::default();
++        assert_eq!(state.candidate_max_ack_delay(base, &config, &params), base);
++        state.interactive_delay = Some(Duration::from_millis(300));
++        assert_eq!(
++            state.candidate_max_ack_delay(base, &config, &params),
++            Duration::from_millis(150)
++        );
++        params.min_ack_delay = Some(100_000u32.into());
++        state.interactive_delay = Some(Duration::from_millis(70));
++        assert_eq!(
++            state.candidate_max_ack_delay(base, &config, &params),
++            Duration::from_millis(100)
++        );
++    }
++
++    #[test]
+     fn peer_min_ack_delay_can_exceed_rtt() {
+         let params = TransportParameters {
+             min_ack_delay: Some(100_000u32.into()),
+--- a/quinn-proto/src/connection/stats.rs
++++ b/quinn-proto/src/connection/stats.rs
+@@ -157,6 +157,8 @@
+     pub black_holes_detected: u64,
+     /// Largest UDP payload size the path currently supports
+     pub current_mtu: u16,
++    /// Tiny STREAM ranges moved to a response to an IMMEDIATE_ACK request.
++    pub tail_requeues: u64,
+ }
+ 
+ /// Connection statistics
+--- a/quinn-proto/src/tests/mod.rs
++++ b/quinn-proto/src/tests/mod.rs
+@@ -3568,6 +3568,43 @@
+ }
+ 
+ #[test]
++fn ack_frequency_probe_repair_preserves_stream_offsets() {
++    let _guard = subscribe();
++    for (enabled, size, expected) in [(true, 1, 1), (true, 17, 0), (false, 1, 0)] {
++        let (mut pair, client, server) = setup_ack_frequency_test(Duration::from_millis(30));
++        pair.server_conn_mut(server)
++            .set_interactive_ack_delay(Some(Duration::from_millis(125)), enabled);
++        let stream = pair.server_streams(server).open(Dir::Uni).unwrap();
++        let msg = vec![b'a'; size];
++        assert_eq!(pair.server_send(server, stream).write(&msg).unwrap(), size);
++        pair.drive_server();
++        let (_, ecn, original) = pair.client.inbound.pop_front().unwrap();
++
++        // Hold the original packet. The receiver requests prompt feedback.
++        pair.time += pair.latency;
++        pair.client_conn_mut(client).immediate_ack();
++        pair.drive_client();
++        pair.time += pair.latency;
++        pair.drive_server();
++        assert_eq!(
++            pair.server_conn_mut(server).stats().path.tail_requeues,
++            expected
++        );
++
++        // The original can still arrive after the retransmitted copy.
++        pair.client
++            .inbound
++            .push_back((pair.time + pair.latency * 2, ecn, original));
++        assert!(!pair.drive_bounded());
++        assert_eq!(pair.client_streams(client).accept(Dir::Uni), Some(stream));
++        assert_eq!(stream_chunks(pair.client_recv(client, stream)), msg);
++        assert_eq!(pair.server_send(server, stream).write(b"b").unwrap(), 1);
++        assert!(!pair.drive_bounded());
++        assert_eq!(stream_chunks(pair.client_recv(client, stream)), b"b");
++    }
++}
++
++#[test]
+ fn ack_frequency_update_max_delay() {
+     let _guard = subscribe();
+     let (mut pair, client_ch, server_ch) = setup_ack_frequency_test(Duration::from_millis(200));

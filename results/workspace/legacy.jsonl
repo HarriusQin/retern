@@ -1,0 +1,2 @@
+{"app": "echo", "open_ms": 341.88, "open_udp_B": 17841, "resume_ms": 179.88, "resume_udp_B": 13535, "stale_denied": true, "restored_ms": 1166.34, "rotated_after_cut": true}
+{"slots": 2, "open_ms": 298.43, "open_udp_B": 19145, "resume_udp_B": 14957, "rotated_after_cut": true, "independent_close": true}

@@ -1,0 +1,6 @@
+{"app": "echo", "open_ms": 306.31, "open_udp_B": 19054, "resume_ms": 269.79, "resume_udp_B": 18043, "lost_welcome_recovered": true, "stale_denied": true}
+{"standalone": true, "open_ms": 509.62, "live_takeovers": 2, "before_commit": true, "after_commit": true, "old_denied": true, "same_process": true}
+{"ttl": 2, "expired": true}
+{"app": "echo", "open_ms": 286.96, "open_udp_B": 19250, "resume_ms": 244.08, "resume_udp_B": 19185, "cache_repaired": "missing", "stale_denied": true}
+{"app": "echo", "open_ms": 311.32, "open_udp_B": 19077, "resume_ms": 239.48, "resume_udp_B": 19190, "cache_repaired": "wrong", "stale_denied": true}
+{"app": "echo", "open_ms": 286.42, "open_udp_B": 19060, "resume_ms": 271.16, "resume_udp_B": 17949, "other_client": true, "stale_denied": true}

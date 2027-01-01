@@ -1,0 +1,6 @@
+{"legacy": true, "open_ms_udp_bytes": [[334.29, 17804], [268.15, 17770], [243.16, 17718], [244.03, 17738]], "single_echo_ms": 64.132, "single_echo_p95_ms": 76.656}
+{"legacy": false, "open_ms_udp_bytes": [[303.9, 18967], [85.34, 283], [59.94, 229], [55.02, 229]], "single_echo_ms": 64.239, "single_echo_p95_ms": 80.295}
+{"legacy": false, "open_ms_udp_bytes": [[307.99, 18959], [78.91, 283], [55.22, 229], [79.14, 229]], "single_echo_ms": 60.359, "single_echo_p95_ms": 79.795}
+{"legacy": true, "open_ms_udp_bytes": [[321.38, 17833], [293.38, 17766], [278.86, 18911], [252.99, 17715]], "single_echo_ms": 70.646, "single_echo_p95_ms": 85.199}
+{"legacy": true, "open_ms_udp_bytes": [[332.56, 17790], [253.71, 18991], [274.55, 17737], [248.19, 17739]], "single_echo_ms": 65.903, "single_echo_p95_ms": 84.86}
+{"legacy": false, "open_ms_udp_bytes": [[311.61, 17791], [50.29, 282], [61.63, 227], [72.88, 227]], "single_echo_ms": 64.977, "single_echo_p95_ms": 78.609}

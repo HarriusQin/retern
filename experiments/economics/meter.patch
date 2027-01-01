@@ -1,0 +1,141 @@
+--- a/scripts/bench.py
++++ b/scripts/bench.py
+@@ -142,7 +142,11 @@
+     args.meter = True
+ if args.meter:
+     args.counters = True
+-    if args.cost or args.mux or not (mosh or args.via.startswith("relay")):
++    if (
++        (args.cost and not native)
++        or args.mux
++        or not (mosh or args.via.startswith("relay"))
++    ):
+         parser.error("--meter measures steady UDP only, with Mosh or ReTern relay")
+ if args.drop_at is not None and (
+     not args.meter or not 1 <= args.drop_at <= args.samples
+@@ -335,6 +339,8 @@
+             command = setup + 'export TERN_HOME="$work/tern" TERN_SESSION_STATS=1\n'
+             if args.via == "relay-session1":
+                 command += "export TERN_SESSION_V1=1\n"
++            if args.cost:
++                command += "/usr/bin/time -lp "
+             command += f"{binary} serve-session {shlex.quote(args.ip + ':0')} {pin} --ttl 25 -- {program}"
+         started = time.monotonic()
+         server = spawn(
+@@ -399,6 +405,7 @@
+             if agent_mode:
+                 if native:
+                     _, addr, server_pin = ticket.decode().split()
++                    opened = time.monotonic()
+                     agent = spawn(
+                         [args.exe, "open", name, addr, server_pin], env=client_env
+                     )
+@@ -471,36 +478,29 @@
+         else:
+             drafts.ready(app, wait_for, lambda data: send(sink, data))
+         stats["ready_ms"] = round((time.monotonic() - started) * 1000, 2)
++        if native:
++            stats["native_ready_ms"] = round((time.monotonic() - opened) * 1000, 2)
+         time.sleep(0.38)
+         if args.counters:
+             before = meter.snapshot() if meter else counters(tcp_pid)
+             if args.cost:
+-                pids = [p.pid for p in proc]
+-
+-                def sample_transport():
+-                    tcp = cost.difference(tcp_counters(tcp_pid), base)
+-                    udp = (
+-                        cost.difference(counters(tcp_pid), cost.ZERO)
+-                        if agent_mode
+-                        else cost.ZERO
+-                    )
+-                    return {"tcp": tcp, "udp": udp, "combined": cost.total(tcp, udp)}
+-
+-                warm = sample_transport()
+-                stats["opening"] = warm
++                # Native management SSH and the Python meter are outside the client.
++                pids = [p.pid for p in proc if not native or p is not server]
++                stats["opening"] = cost.difference(before, base)
+                 if args.idle_s:
+                     idle_start = cost.application_cost(pids)
+                     t_idle = time.monotonic()
+                     time.sleep(args.idle_s)
+-                    idle_stop = cost.application_cost(pids)
++                    post_idle = meter.snapshot() if meter else counters(tcp_pid)
+                     stats["idle_ms"] = round((time.monotonic() - t_idle) * 1000, 2)
+-                    post_idle = sample_transport()
+-                    stats["idle"] = {
+-                        k: cost.difference(post_idle[k], warm[k]) for k in warm
+-                    }
++                    idle_stop = cost.application_cost(pids)
++                    stats["idle"] = cost.difference(post_idle, before)
++                    if meter:
++                        stats["idle_lengths"] = meter.lengths[
++                            before["count"] : post_idle["count"]
++                        ]
+                     stats["idle_cpu_us"] = idle_stop["cpu_us"] - idle_start["cpu_us"]
+-                    warm = post_idle
+-                before = meter.snapshot() if meter else counters(tcp_pid)
++                    before = post_idle
+                 local_before = cost.application_cost(pids)
+                 start_window = time.monotonic()
+ 
+@@ -604,19 +604,9 @@
+                 if stats["cpu_us"] < 0:
+                     raise RuntimeError("a measured thread exited during the window")
+                 stats["pss_kib"] = local_after["pss_kib"]
+-                stats["process_cost"] = {
+-                    k: cost.application_cost([pid])
+-                    for k, pid in zip(
+-                        (["master"] if args.mux else [])
+-                        + ["ssh"]
+-                        + (["relay"] if agent_mode else [])
+-                        + ["observer"],
+-                        pids,
+-                        strict=True,
+-                    )
+-                }
+-                closed = sample_transport()
+-                stats["window"] = {k: cost.difference(closed[k], warm[k]) for k in warm}
++                stats["through_window"] = cost.difference(after, base)
++                if meter:
++                    stats["lengths"] = meter.lengths[before["count"] : after["count"]]
+             stats["steady"] = {
+                 k: after[k] - before[k]
+                 for k in ("tx", "rx", "packets_up", "packets_down")
+@@ -717,6 +707,8 @@
+             raise RuntimeError("unexpected repair policy")
+         if mosh or native:
+             wire = meter.snapshot()
++            if args.cost:
++                stats["exit_udp"] = cost.difference(wire, after)
+             stats.update(udp_rx=wire["tx"], udp_tx=wire["rx"])
+         # SSH logs are client-side, Quinn counters are server-side.
+         stats["up"] = stats["ssh_tx"] + stats.get("udp_rx", 0)
+--- a/scripts/peer.py
++++ b/scripts/peer.py
+@@ -27,6 +27,7 @@
+         self.up = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+         self.up.connect((ip, port))
+         self.counter = ZERO.copy()
++        self.lengths = []
+         self.lock = threading.Lock()
+         self.stop = threading.Event()
+         self.thread = threading.Thread(target=self.forward, daemon=True)
+@@ -67,7 +68,7 @@
+         with self.lock:
+             if self.failure:
+                 raise RuntimeError("UDP forwarding failed") from self.failure
+-            return self.counter.copy()
++            return dict(self.counter, count=len(self.lengths))
+ 
+     def forward(self):
+         addr = None
+@@ -83,6 +84,7 @@
+                     elif addr is None:
+                         continue
+                     with self.lock:
++                        self.lengths.append(len(data) if upload else -len(data))
+                         self.counter["tx" if upload else "rx"] += len(data)
+                         self.counter["packets_up" if upload else "packets_down"] += 1
+                         if self.wait_upload and upload:

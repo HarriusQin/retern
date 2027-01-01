@@ -1,0 +1,222 @@
+{
+  "claude/confirmed": {
+    "local_B": 2035.5,
+    "p50_ms": 48.585,
+    "p95_ms": 59.74,
+    "payload_B": 3559,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "claude/mosh": {
+    "p50_ms": 2.14,
+    "p95_ms": 22.19,
+    "payload_B": 9129,
+    "samples": 64,
+    "under_10ms": 57,
+    "under_1ms": 0
+  },
+  "claude/predict": {
+    "local_B": 3903.5,
+    "observed_previews": 60,
+    "p50_ms": 1.325,
+    "p95_ms": 49.79,
+    "payload_B": 3711.5,
+    "preview": {
+      "cancelled": 0,
+      "confirmed": 60,
+      "corrected": 0,
+      "expired": 0,
+      "predicted": 60
+    },
+    "pty_p50_ms": 0.0825,
+    "pty_p95_ms": 0.529,
+    "samples": 64,
+    "under_10ms": 60,
+    "under_1ms": 0
+  },
+  "claude/ssh": {
+    "p50_ms": 48.165,
+    "p95_ms": 58.48,
+    "payload_B": 5194,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "codex/confirmed": {
+    "local_B": 286,
+    "p50_ms": 44.675,
+    "p95_ms": 47.2,
+    "payload_B": 2595.5,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "codex/mosh": {
+    "p50_ms": 0.85,
+    "p95_ms": 23.76,
+    "payload_B": 11004.5,
+    "samples": 64,
+    "under_10ms": 60,
+    "under_1ms": 50
+  },
+  "codex/predict": {
+    "local_B": 750,
+    "observed_previews": 58,
+    "p50_ms": 0.92,
+    "p95_ms": 42.53,
+    "payload_B": 2374.5,
+    "preview": {
+      "cancelled": 0,
+      "confirmed": 58,
+      "corrected": 0,
+      "expired": 0,
+      "predicted": 58
+    },
+    "pty_p50_ms": 0.07,
+    "pty_p95_ms": 0.196,
+    "samples": 64,
+    "under_10ms": 58,
+    "under_1ms": 37
+  },
+  "codex/ssh": {
+    "p50_ms": 43.975,
+    "p95_ms": 45.63,
+    "payload_B": 11316,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "echo/confirmed": {
+    "local_B": 55,
+    "p50_ms": 40.68,
+    "p95_ms": 42.14,
+    "payload_B": 2267,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "echo/mosh": {
+    "p50_ms": 0.255,
+    "p95_ms": 22.23,
+    "payload_B": 7816.5,
+    "samples": 64,
+    "under_10ms": 60,
+    "under_1ms": 58
+  },
+  "echo/predict": {
+    "local_B": 535,
+    "observed_previews": 60,
+    "p50_ms": 0.26,
+    "p95_ms": 40.35,
+    "payload_B": 2301,
+    "preview": {
+      "cancelled": 0,
+      "confirmed": 60,
+      "corrected": 0,
+      "expired": 0,
+      "predicted": 60
+    },
+    "pty_p50_ms": 0.067,
+    "pty_p95_ms": 0.183,
+    "samples": 64,
+    "under_10ms": 60,
+    "under_1ms": 59
+  },
+  "echo/ssh": {
+    "p50_ms": 40.665,
+    "p95_ms": 42.31,
+    "payload_B": 2304,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "nvim/confirmed": {
+    "local_B": 4427,
+    "p50_ms": 41.465,
+    "p95_ms": 43.5,
+    "payload_B": 3894,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "nvim/mosh": {
+    "p50_ms": 0.36,
+    "p95_ms": 20.92,
+    "payload_B": 9686,
+    "samples": 64,
+    "under_10ms": 60,
+    "under_1ms": 55
+  },
+  "nvim/predict": {
+    "local_B": 5812,
+    "observed_previews": 56,
+    "p50_ms": 0.38,
+    "p95_ms": 43.09,
+    "payload_B": 4167.5,
+    "preview": {
+      "cancelled": 0,
+      "confirmed": 54,
+      "corrected": 0,
+      "expired": 2,
+      "predicted": 56
+    },
+    "pty_p50_ms": 0.071,
+    "pty_p95_ms": 0.243,
+    "samples": 64,
+    "under_10ms": 56,
+    "under_1ms": 53
+  },
+  "nvim/ssh": {
+    "p50_ms": 41.015,
+    "p95_ms": 42.48,
+    "payload_B": 6320,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "paste/confirmed": {
+    "local_B": 2612,
+    "p50_ms": 40.895,
+    "p95_ms": 43.79,
+    "payload_B": 5380,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "paste/mosh": {
+    "p50_ms": 51.18,
+    "p95_ms": 52.65,
+    "payload_B": 13207.5,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "paste/predict": {
+    "local_B": 2612,
+    "observed_previews": 0,
+    "p50_ms": 40.76,
+    "p95_ms": 42.28,
+    "payload_B": 5407,
+    "preview": {
+      "cancelled": 0,
+      "confirmed": 0,
+      "corrected": 0,
+      "expired": 0,
+      "predicted": 0
+    },
+    "pty_p50_ms": null,
+    "pty_p95_ms": null,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  },
+  "paste/ssh": {
+    "p50_ms": 40.575,
+    "p95_ms": 41.46,
+    "payload_B": 5632,
+    "samples": 64,
+    "under_10ms": 0,
+    "under_1ms": 0
+  }
+}

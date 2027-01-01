@@ -1,0 +1,36 @@
+verify v2
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+udp_tx=17600 udp_rx=10232 packets_tx=189 packets_rx=189
+server frames=180 verified=180 input=0 pty=8843 state_bytes=7910 datagrams=177 reliable_frames=3 streams=3 moved_rows=0 prefix_bytes=0 flushes=0 snapshots=3 repairs=0 encode_p50_us=23 encode_p95_us=122 ack_p95_ms=0 elapsed_ms=2879 rtt_us=121 peak_pending=1 final=ok
+verify --v3
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+udp_tx=17620 udp_rx=10174 packets_tx=189 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=7910 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=24 encode_p95_us=105 ack_p95_ms=0 elapsed_ms=2879 rtt_us=168 peak_pending=1 final=ok
+verify --v4
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+v3_reference=7910 blank_maps=0 residuals=116 implicit=0 input_wire=0 input_reference=0
+udp_tx=16344 udp_rx=9414 packets_tx=188 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=7419 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=26 encode_p95_us=106 ack_p95_ms=0 elapsed_ms=2879 rtt_us=186 peak_pending=1 final=ok
+verify --v5
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+template_attempts=177 template_hits=143 template_linear=86 template_saved=5235 template_ns=376777
+v3_reference=7910 blank_maps=0 residuals=116 implicit=0 input_wire=0 input_reference=0
+udp_tx=11054 udp_rx=9419 packets_tx=188 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=2184 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=30 encode_p95_us=97 ack_p95_ms=0 elapsed_ms=2879 rtt_us=212 peak_pending=1 final=ok
+verify --v6
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+template_attempts=169 template_hits=132 template_linear=86 template_saved=4889 template_ns=376509
+shared_hits=0 shared_saved=0 guard_bytes=159 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=8
+checkpoint_bytes=22
+v3_reference=7910 blank_maps=0 residuals=116 implicit=0 input_wire=0 input_reference=0
+udp_tx=11422 udp_rx=9414 packets_tx=188 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=2552 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=27 encode_p95_us=89 ack_p95_ms=0 elapsed_ms=2880 rtt_us=176 peak_pending=1 final=ok
+client profile=clean applied=6 stale=0 state=6 vim_echo=true
+template_attempts=3 template_hits=0 template_linear=0 template_saved=0 template_ns=1800
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=0
+checkpoint_bytes=12
+v3_reference=740 blank_maps=1 residuals=0 implicit=0 input_wire=27 input_reference=27
+udp_tx=3583 udp_rx=2924 packets_tx=12 packets_rx=12
+server frames=6 verified=6 input=21 pty=3598 state_bytes=750 datagrams=3 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=35 encode_p95_us=203 ack_p95_ms=1 elapsed_ms=119 rtt_us=638 peak_pending=2 final=ok
+EOF flush after an idle compact echo OK
+{"server": "target/release/tern", "client": "target/release/tern", "observed": ["READY", "ONE", "SYNC", "FULL", "TIMEOUT", "EOF"], "verified": true}

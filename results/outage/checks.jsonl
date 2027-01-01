@@ -1,0 +1,5 @@
+{"case": "masks.1.v4", "mode": "v4", "workload": "masks", "temporal_v4": 1, "uppercase": true, "masked": true, "silent_keys_sent": 72, "combined": 6, "final": "ok"}
+{"case": "echo.2.v4", "mode": "v4", "workload": "echo", "app": "echo", "open_ms": 463.58, "open_udp_B": 19132, "resume_ms": 187.6, "resume_udp_B": 14910, "stale_denied": true, "restored_ms": 1145.51, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}
+{"case": "nvim.3.v4", "mode": "v4", "workload": "nvim", "app": "nvim", "open_ms": 497.6, "open_udp_B": 19934, "resume_ms": 337.28, "resume_udp_B": 15438, "restored_ms": 1206.47, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}
+{"case": "codex.4.v4", "mode": "v4", "workload": "codex", "app": "codex", "open_ms": 793.86, "open_udp_B": 19354, "resume_ms": 194.78, "resume_udp_B": 15196, "restored_ms": 1204.14, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}
+{"case": "claude.5.v4", "mode": "v4", "workload": "claude", "app": "claude", "open_ms": 2112.66, "open_udp_B": 19633, "resume_ms": 303.79, "resume_udp_B": 15359, "restored_ms": 1193.24, "rotated_after_cut": true, "temporal_v4": 1, "final": "ok"}

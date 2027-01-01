@@ -1,0 +1,27 @@
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+template_attempts=97 template_hits=0 template_linear=0 template_saved=0 template_ns=88094
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=80
+max_weak=31 ack_gaps=0
+check0=163 check1=0 check2=0 check4=17 fixed_cost=67
+checkpoint_bytes=82
+v3_reference=11643 blank_maps=0 residuals=2 implicit=0 input_wire=0 input_reference=0
+udp_tx=20691 udp_rx=9421 packets_tx=190 packets_rx=186
+server frames=180 verified=180 input=0 pty=8843 state_bytes=11712 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=27 encode_p95_us=120 ack_p95_ms=41 elapsed_ms=2935 rtt_us=39701 peak_pending=3 final=ok
+client profile=loss applied=100 stale=45 state=180 vim_echo=false
+template_attempts=97 template_hits=0 template_linear=0 template_saved=0 template_ns=87907
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=80
+max_weak=16 ack_gaps=35
+check0=156 check1=0 check2=0 check4=25 fixed_cost=67
+checkpoint_bytes=122
+v3_reference=27248 blank_maps=0 residuals=2 implicit=0 input_wire=0 input_reference=0
+udp_tx=35668 udp_rx=8045 packets_tx=196 packets_rx=167
+server frames=180 verified=100 input=0 pty=8843 state_bytes=27357 datagrams=177 reliable_frames=4 streams=1 moved_rows=0 prefix_bytes=16 flushes=0 snapshots=3 repairs=1 encode_p50_us=47 encode_p95_us=169 ack_p95_ms=244 elapsed_ms=3661 rtt_us=39821 peak_pending=19 final=ok
+client profile=burst applied=41 stale=20 state=180 vim_echo=false
+template_attempts=98 template_hits=0 template_linear=0 template_saved=0 template_ns=101094
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=79
+max_weak=9 ack_gaps=18
+check0=147 check1=0 check2=0 check4=36 fixed_cost=67
+checkpoint_bytes=177
+v3_reference=26121 blank_maps=0 residuals=3 implicit=0 input_wire=0 input_reference=0
+udp_tx=34216 udp_rx=6575 packets_tx=195 packets_rx=125
+server frames=180 verified=41 input=0 pty=8843 state_bytes=26281 datagrams=177 reliable_frames=6 streams=1 moved_rows=0 prefix_bytes=24 flushes=0 snapshots=3 repairs=3 encode_p50_us=46 encode_p95_us=181 ack_p95_ms=244 elapsed_ms=3437 rtt_us=39798 peak_pending=32 final=ok

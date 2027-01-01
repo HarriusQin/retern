@@ -1,0 +1,24 @@
+profile=clean
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+template_attempts=97 template_hits=0 template_linear=0 template_saved=0 template_ns=82918
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=80
+checkpoint_bytes=67
+v3_reference=11662 blank_maps=0 residuals=2 implicit=0 input_wire=0 input_reference=0
+udp_tx=20756 udp_rx=10614 packets_tx=192 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=11716 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=25 encode_p95_us=93 ack_p95_ms=42 elapsed_ms=2934 rtt_us=39211 peak_pending=4 final=ok
+profile=loss
+client profile=loss applied=100 stale=45 state=180 vim_echo=false
+template_attempts=97 template_hits=0 template_linear=0 template_saved=0 template_ns=81579
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=80
+checkpoint_bytes=67
+v3_reference=27268 blank_maps=0 residuals=2 implicit=0 input_wire=0 input_reference=0
+udp_tx=35661 udp_rx=9232 packets_tx=198 packets_rx=166
+server frames=180 verified=100 input=0 pty=8843 state_bytes=27322 datagrams=177 reliable_frames=4 streams=1 moved_rows=0 prefix_bytes=16 flushes=0 snapshots=3 repairs=1 encode_p50_us=44 encode_p95_us=129 ack_p95_ms=253 elapsed_ms=3657 rtt_us=41943 peak_pending=19 final=ok
+profile=burst
+client profile=burst applied=34 stale=28 state=180 vim_echo=false
+template_attempts=103 template_hits=0 template_linear=0 template_saved=0 template_ns=76543
+shared_hits=0 shared_saved=0 guard_bytes=0 guard_rejects=0 context_resets=0 input_expired=0 cache_expired=0 paused=74
+checkpoint_bytes=75
+v3_reference=28528 blank_maps=0 residuals=4 implicit=0 input_wire=0 input_reference=0
+udp_tx=36373 udp_rx=6457 packets_tx=193 packets_rx=122
+server frames=180 verified=34 input=0 pty=8843 state_bytes=28584 datagrams=177 reliable_frames=7 streams=1 moved_rows=0 prefix_bytes=28 flushes=0 snapshots=3 repairs=4 encode_p50_us=46 encode_p95_us=197 ack_p95_ms=250 elapsed_ms=3434 rtt_us=40059 peak_pending=32 final=ok

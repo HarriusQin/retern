@@ -1,0 +1,6 @@
+{"same_port_rebind": true, "old_grants_cleared": true}
+{"client_router_crash": true, "pty_preserved": true}
+{"one_port": true, "one_connection": true, "isolated_revocation": true, "second_survives_stop": true}
+{"old_server": true, "old_client": false, "echo": true}
+{"old_server": false, "old_client": true, "echo": true}
+{"router_crash": true, "pty_preserved": true, "old_controller_fenced": true}

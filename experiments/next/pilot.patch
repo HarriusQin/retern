@@ -1,0 +1,222 @@
+--- a/src/session/server.rs
++++ b/src/session/server.rs
+@@ -332,9 +332,6 @@
+         match msg {
+             Message::Ack(k) => {
+                 flow.ack(k, self.conn.rtt())?;
+-                if let Some(s) = &mut self.schedule {
+-                    s.confirm(flow.settled());
+-                }
+                 if let Some(t) = &mut self.timing {
+                     t.event("ack", k);
+                 }
+@@ -526,7 +523,7 @@
+                 && self.hold.get_or_insert_with(Instant::now).elapsed() < Duration::from_secs(1)
+             {
+                 if let Some(s) = active.as_mut().and_then(|a| a.schedule.as_mut()) {
+-                    s.hold(Instant::now());
++                    s.due = Some(Instant::now() + Duration::from_millis(8));
+                 }
+                 return Ok(());
+             }
+@@ -677,7 +674,5 @@
+     let mut session = Session::create(command)?;
+     let mut active = Some(Active::start(first, 0, 0, ttl as u32)?);
+-    let pooled = matches!(source, Admissions::Slot(_));
+-    let mut retain_final = pooled || active.as_ref().is_some_and(|a| a.history);
+     let mut expires = None;
+     let mut eof = false;
+     let mut result = Ok(());
+@@ -698,33 +694,15 @@
+         let release = active
+             .as_ref()
+             .and_then(|a| a.schedule.as_ref())
+-            .map(|s| s.release().unwrap_or_else(Instant::now));
++            .map(|s| s.due.unwrap_or_else(Instant::now));
+         if eof && (!session.dirty || !full) {
+             if session.dirty {
+                 session.update(true, &mut active)?;
+             }
+             if let Some(a) = active.take() {
+-                if !retain_final {
+-                    result = a.finish(&session.enc).await;
+-                    break;
+-                }
+-                // EOF can coincide with an outage. A replacement writer must
+-                // be able to verify the final grid even after the child exits.
+-                let c = a.conn.clone();
+-                tokio::select! {
+-                    biased;
+-                    _ = c.closed() => {}
+-                    outcome = a.finish(&session.enc) => match outcome {
+-                        Err(e) if e.is::<tokio::time::error::Elapsed>() => {}
+-                        outcome => { result = outcome; break; }
+-                    }
+-                }
+-                expires = (ttl != 0).then(|| Instant::now() + Duration::from_secs(ttl));
+-                continue;
+-            }
+-            if !retain_final {
+-                break;
+-            }
++                result = a.finish(&session.enc).await;
++            }
++            break;
+         }
+         tokio::select! {
+          _=async{tokio::time::sleep_until(wake.unwrap()).await},if wake.is_some()=>active.as_mut().unwrap().tick(&session.enc)?,
+@@ -740,12 +718,11 @@
+           // No await between retirement and the new input watermark.
+           drop(active.take());
+           let mut a=Active::start(link,base,session.sink.committed,ttl as u32)?;
+-          retain_final = pooled || a.history;
+           a.publish(&session.enc,None)?;
+           active=Some(a);
+           expires=None;
+          }
+-         result=session.sink.done.recv(),if !eof=>{
++         result=session.sink.done.recv()=>{
+           let n=result.context("PTY writer closed")??;
+           session.sink.writing=false;
+           if source.replaced()? {continue;}
+--- a/src/session/schedule.rs
++++ b/src/session/schedule.rs
+@@ -5,13 +5,9 @@
+ #[derive(Default)]
+ pub(super) struct Schedule {
+     pub due: Option<Instant>,
+-    quiet: Option<Instant>,
+     key_until: Option<Instant>,
+     last: Option<Instant>,
+     blocked_until: Option<Instant>,
+-    interactive: bool,
+-    clean: u8,
+-    resumed: usize,
+     reads: usize,
+     combined: usize,
+     eager: usize,
+@@ -42,9 +38,7 @@
+             // Tail refreshes are a poor match for reliable control records:
+             // avoid serializing newer updates behind them. Forget after quiet.
+             if window > 0 || burst {
+-                let soft = now + Duration::from_millis(280);
+-                self.blocked_until = Some(self.blocked_until.map_or(soft, |t| t.max(soft)));
+-                self.clean = 0;
++                self.blocked_until = Some(now + Duration::from_millis(280));
+             }
+             let interval = (rtt / 4 + Duration::from_millis(window.min(8) as u64 * 2))
+                 .clamp(Duration::from_millis(8), Duration::from_millis(32));
+@@ -58,63 +52,28 @@
+                 Duration::from_millis(1)
+             }
+         };
+-        // A short silence after the last fragment can release the tail
+-        // early. Only the silence hint can slide, never the refresh limit.
+-        self.quiet = (!hot && window < 8 && (burst || self.due.is_some()))
+-            .then(|| now + Duration::from_millis(4));
+         let deadline = now + delay;
+         self.due = Some(self.due.map_or(deadline, |t| t.min(deadline)));
+     }
+-    pub fn release(&self) -> Option<Instant> {
+-        self.due.map(|end| self.quiet.map_or(end, |t| t.min(end)))
+-    }
+-    pub fn hold(&mut self, now: Instant) {
+-        self.quiet = None;
+-        self.due = Some(now + Duration::from_millis(8));
+-    }
+     pub fn take(&mut self, now: Instant, changed: bool) {
+-        self.quiet = None;
+         self.due = None;
+         if changed {
+-            self.interactive = self.key_until.is_some_and(|t| now <= t);
+             self.last = Some(now);
+             self.key_until = None;
+         }
+     }
+-    pub fn confirm(&mut self, settled: bool) {
+-        // The next target cannot use the reliable shortcut until the
+-        // receiver has caught up on two distinct, input-driven publications.
+-        if !settled || !std::mem::take(&mut self.interactive) {
+-            self.clean = 0;
+-            return;
+-        }
+-        if self.blocked_until.is_some() {
+-            self.clean += 1;
+-            if self.clean >= 2 {
+-                self.clean = 0;
+-                self.blocked_until = None;
+-                self.resumed += 1;
+-            }
+-        }
+-    }
+     pub fn repair(&mut self, now: Instant) {
+-        self.clean = 0;
+-        self.interactive = false;
+         self.blocked_until = Some(now + Duration::from_secs(1));
+     }
+     pub fn inline(&mut self, now: Instant) -> bool {
+-        if self.blocked_until.is_some_and(|t| now >= t) {
+-            self.blocked_until = None;
+-            self.clean = 0;
+-        }
+-        let ok = self.blocked_until.is_none();
++        let ok = self.blocked_until.is_none_or(|t| now >= t);
+         self.refused += usize::from(!ok);
+         ok
+     }
+     pub fn report(&self) {
+         println!(
+-            "paced_reads={} coalesced_reads={} eager_reads={} inline_blocked={} inline_resumed={}",
+-            self.reads, self.combined, self.eager, self.refused, self.resumed
++            "paced_reads={} coalesced_reads={} eager_reads={} inline_blocked={}",
++            self.reads, self.combined, self.eager, self.refused
+         );
+     }
+ }
+@@ -174,46 +133,4 @@
+         s.output(now + ms(7), 3, 0, ms(30));
+         assert!(s.due.unwrap() > now + ms(7));
+     }
+-
+-    #[test]
+-    fn redraw_tail_can_finish_before_the_refresh_interval() {
+-        let mut s = Schedule::default();
+-        let at = Instant::now();
+-        s.take(at, true);
+-        s.output(at + ms(1), 10, 1, ms(76));
+-        let cap = s.due.unwrap();
+-        assert!(s.release().unwrap() <= at + ms(6));
+-        s.output(at + ms(4), 20, 1, ms(76));
+-        assert!(s.release().unwrap() > at + ms(6));
+-        for i in 5..=20 {
+-            s.output(at + ms(i), 4, 1, ms(76));
+-        }
+-        assert!(s.release().unwrap() <= cap);
+-        s.take(cap, true);
+-        assert_eq!(s.release(), None);
+-        s.output(cap + ms(1), 100, 9, ms(80));
+-        assert_eq!(s.release(), s.due);
+-    }
+-
+-    #[test]
+-    fn early_inline_recovery_needs_two_settled_interactive_replies() {
+-        let t = Instant::now();
+-        let mut s = Schedule::default();
+-        s.repair(t);
+-        for (i, settled) in [true, false, true, true].into_iter().enumerate() {
+-            let now = t + ms((i as u64 + 1) * 75);
+-            s.key(now);
+-            s.output(now, 13, 0, ms(60));
+-            s.take(now, true);
+-            s.confirm(settled);
+-            assert_eq!(s.inline(now + ms(60)), i == 3);
+-        }
+-        s.repair(t + ms(400));
+-        s.output(t + ms(403), 12, 1, ms(60));
+-        s.take(t + ms(420), true);
+-        s.confirm(true);
+-        s.confirm(true);
+-        assert!(!s.inline(t + ms(900)));
+-        assert!(s.inline(t + ms(1500)));
+-    }
+ }

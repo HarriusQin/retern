@@ -1,0 +1,7 @@
+{"slots": 1, "open_ms": 319.4, "open_udp_B": 17872, "echo_udp_B": 117}
+{"slots": 2, "open_ms": 360.52, "open_udp_B": 18009, "echo_udp_B": 126}
+{"slots": 4, "open_ms": 339.93, "open_udp_B": 19395, "echo_udp_B": 198}
+{"slots": 8, "open_ms": 360.34, "open_udp_B": 20935, "echo_udp_B": 180}
+{"slots": 2, "open_ms": 272.12, "open_udp_B": 19235, "resume_udp_B": 19722, "rotated_after_cut": true, "independent_close": true}
+{"slots": 2, "expired": true}
+{"slots": 2, "open_ms": 296.87, "open_udp_B": 18137, "resume_udp_B": 15075, "recovered_final_screen": true, "independent_close": true}

@@ -1,0 +1,5 @@
+{"case": "masks", "mode": "v3", "cost_v3": 1, "uppercase": true, "masked": true, "silent_keys_sent": 72, "combined": 6, "final": "ok"}
+{"case": "cut.echo", "mode": "v3", "app": "echo", "open_ms": 262.48, "open_udp_B": 19076, "resume_ms": 184.76, "resume_udp_B": 14855, "stale_denied": true, "restored_ms": 1135.54, "rotated_after_cut": true, "cost_v3": 1, "final": "ok"}
+{"case": "cut.nvim", "mode": "v3", "app": "nvim", "open_ms": 377.8, "open_udp_B": 19975, "resume_ms": 176.05, "resume_udp_B": 15206, "restored_ms": 1186.05, "rotated_after_cut": true, "cost_v3": 1, "final": "ok"}
+{"case": "cut.codex", "mode": "v3", "app": "codex", "open_ms": 934.3, "open_udp_B": 19434, "resume_ms": 194.71, "resume_udp_B": 13975, "restored_ms": 1180.29, "rotated_after_cut": true, "cost_v3": 1, "final": "ok"}
+{"case": "cut.claude", "mode": "v3", "app": "claude", "open_ms": 1962.82, "open_udp_B": 20771, "resume_ms": 188.9, "resume_udp_B": 14290, "restored_ms": 1195.74, "rotated_after_cut": true, "cost_v3": 1, "final": "ok"}

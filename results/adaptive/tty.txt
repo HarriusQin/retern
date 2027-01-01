@@ -1,0 +1,3 @@
+attach: UTF-8, colored underline, input, PTY resize and terminal restoration OK
+join, detach, cache, exact input, CJK, colored underline, resize, tty restore OK
+EOF flush after an idle compact echo OK

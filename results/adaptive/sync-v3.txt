@@ -1,0 +1,3 @@
+client profile=burst applied=35 stale=27 state=180 vim_echo=false
+udp_tx=38346 udp_rx=8290 packets_tx=194 packets_rx=129
+server frames=180 verified=35 input=0 pty=8843 state_bytes=29780 datagrams=177 reliable_frames=7 streams=1 moved_rows=0 prefix_bytes=28 flushes=0 snapshots=3 repairs=4 encode_p50_us=78 encode_p95_us=195 ack_p95_ms=319 elapsed_ms=3433 rtt_us=51699 final=ok

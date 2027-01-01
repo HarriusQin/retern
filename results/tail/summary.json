@@ -1,0 +1,778 @@
+{
+  "ack": {
+    "fast/15": {
+      "first_ms": [
+        54.91,
+        54.66,
+        65.08
+      ],
+      "local_B": 780.3333333333334,
+      "n": 96,
+      "p50_ms": 0.22,
+      "p95_ms": 54.91,
+      "p99_ms": 65.08,
+      "packets": 90.67,
+      "payload_B": 2715,
+      "preview": {
+        "cancelled": 4,
+        "confirmed": 83,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 87
+      },
+      "under_1ms": 85
+    },
+    "fast/40": {
+      "first_ms": [
+        49.45,
+        55.36,
+        95.08
+      ],
+      "local_B": 814.3333333333334,
+      "n": 96,
+      "p50_ms": 0.21,
+      "p95_ms": 54.09,
+      "p99_ms": 95.08,
+      "packets": 79,
+      "payload_B": 2445.33,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 90,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 90
+      },
+      "under_1ms": 90
+    },
+    "gap/15": {
+      "first_ms": [
+        60.25,
+        59.52,
+        56.36
+      ],
+      "gaps_ms": [
+        97.47,
+        52.07,
+        67.74
+      ],
+      "key7_median_ms": 0.23,
+      "key7_ms": [
+        0.22,
+        0.6,
+        0.23
+      ],
+      "local_B": 131,
+      "n": 36,
+      "p50_ms": 0.255,
+      "p95_ms": 63.56,
+      "p99_ms": 63.99,
+      "packets": 41.33,
+      "payload_B": 1292,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 24,
+        "corrected": 0,
+        "expired": 3,
+        "predicted": 27
+      },
+      "under_1ms": 27
+    },
+    "gap/40": {
+      "first_ms": [
+        54.55,
+        59.41,
+        60.6
+      ],
+      "gaps_ms": [
+        143.25,
+        152.39,
+        102.64
+      ],
+      "key7_median_ms": 0.51,
+      "key7_ms": [
+        0.2,
+        0.51,
+        1.44
+      ],
+      "local_B": 131,
+      "n": 36,
+      "p50_ms": 0.25,
+      "p95_ms": 65.24,
+      "p99_ms": 69.9,
+      "packets": 42.33,
+      "payload_B": 1326.67,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 24,
+        "corrected": 0,
+        "expired": 3,
+        "predicted": 27
+      },
+      "under_1ms": 26
+    },
+    "loss/15": {
+      "first_ms": [
+        50.76,
+        59.06,
+        64.27
+      ],
+      "key7_median_ms": 229.23,
+      "key7_ms": [
+        249.32,
+        203.44,
+        229.23
+      ],
+      "n": 36,
+      "p50_ms": 58.825,
+      "p95_ms": 229.23,
+      "p99_ms": 249.32,
+      "packets": 44,
+      "payload_B": 1362.33,
+      "under_1ms": 0
+    },
+    "loss/40": {
+      "first_ms": [
+        60.12,
+        54.12,
+        70.66
+      ],
+      "key7_median_ms": 238.94,
+      "key7_ms": [
+        238.94,
+        223.86,
+        299.24
+      ],
+      "n": 36,
+      "p50_ms": 59.13,
+      "p95_ms": 238.94,
+      "p99_ms": 299.24,
+      "packets": 41,
+      "payload_B": 1289.67,
+      "under_1ms": 0
+    },
+    "normal/15": {
+      "first_ms": [
+        110.35,
+        55.95,
+        54.43
+      ],
+      "local_B": 355,
+      "n": 96,
+      "p50_ms": 0.23,
+      "p95_ms": 110.35,
+      "p99_ms": 405.22,
+      "packets": 94.67,
+      "payload_B": 2792.33,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 83,
+        "corrected": 0,
+        "expired": 2,
+        "predicted": 85
+      },
+      "under_1ms": 85
+    },
+    "normal/40": {
+      "first_ms": [
+        83.22,
+        55.55,
+        59.58
+      ],
+      "local_B": 358,
+      "n": 96,
+      "p50_ms": 0.22,
+      "p95_ms": 63.53,
+      "p99_ms": 83.22,
+      "packets": 68.67,
+      "payload_B": 2211.67,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 81,
+        "corrected": 0,
+        "expired": 4,
+        "predicted": 85
+      },
+      "under_1ms": 85
+    }
+  },
+  "combined": {
+    "claude": {
+      "first_ms": [
+        98.87
+      ],
+      "local_B": 2924,
+      "n": 32,
+      "p50_ms": 0.205,
+      "p95_ms": 2.41,
+      "p99_ms": 98.87,
+      "packets": 99,
+      "payload_B": 3225,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 31,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 31
+      },
+      "under_1ms": 29
+    },
+    "codex": {
+      "first_ms": [
+        59.44
+      ],
+      "local_B": 641,
+      "n": 32,
+      "p50_ms": 0.225,
+      "p95_ms": 0.53,
+      "p99_ms": 59.44,
+      "packets": 104,
+      "payload_B": 3149,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 31,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 31
+      },
+      "under_1ms": 31
+    },
+    "echo": {
+      "first_ms": [
+        53.83
+      ],
+      "local_B": 374,
+      "n": 32,
+      "p50_ms": 0.325,
+      "p95_ms": 53.83,
+      "p99_ms": 72.46,
+      "packets": 93,
+      "payload_B": 2776,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 26,
+        "corrected": 0,
+        "expired": 2,
+        "predicted": 28
+      },
+      "under_1ms": 26
+    },
+    "nvim": {
+      "first_ms": [
+        55.18
+      ],
+      "local_B": 6084,
+      "n": 32,
+      "p50_ms": 0.22,
+      "p95_ms": 3.18,
+      "p99_ms": 55.18,
+      "packets": 98,
+      "payload_B": 3096,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 31,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 31
+      },
+      "under_1ms": 29
+    },
+    "paste": {
+      "first_ms": [
+        59.02
+      ],
+      "local_B": 2612,
+      "n": 32,
+      "p50_ms": 63.64,
+      "p95_ms": 69.32,
+      "p99_ms": 71.23,
+      "packets": 89,
+      "payload_B": 4365,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 0,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 0
+      },
+      "under_1ms": 0
+    }
+  },
+  "paired": {
+    "claude/fast": {
+      "first_ms": [
+        73.05,
+        83.57
+      ],
+      "local_B": 3489.5,
+      "n": 64,
+      "p50_ms": 0.23,
+      "p95_ms": 0.53,
+      "p99_ms": 83.57,
+      "packets": 100,
+      "payload_B": 3750,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 62,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 62
+      },
+      "under_1ms": 61
+    },
+    "claude/mosh": {
+      "first_ms": [
+        75.53,
+        94.47
+      ],
+      "n": 64,
+      "p50_ms": 0.21,
+      "p95_ms": 23.14,
+      "p99_ms": 94.47,
+      "packets": 100.5,
+      "payload_B": 9302,
+      "under_1ms": 59
+    },
+    "claude/predict": {
+      "first_ms": [
+        62.45,
+        124.16
+      ],
+      "local_B": 4726,
+      "n": 64,
+      "p50_ms": 0.26,
+      "p95_ms": 51.05,
+      "p99_ms": 124.16,
+      "packets": 105.5,
+      "payload_B": 4977,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 60,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 60
+      },
+      "under_1ms": 59
+    },
+    "claude/ssh": {
+      "first_ms": [
+        73.07,
+        85.71
+      ],
+      "n": 64,
+      "p50_ms": 58.105,
+      "p95_ms": 73.07,
+      "p99_ms": 85.71,
+      "packets": 118,
+      "payload_B": 5436,
+      "under_1ms": 0
+    },
+    "codex/fast": {
+      "first_ms": [
+        41.5,
+        64.69
+      ],
+      "local_B": 564,
+      "n": 64,
+      "p50_ms": 0.23,
+      "p95_ms": 0.62,
+      "p99_ms": 64.69,
+      "packets": 69.5,
+      "payload_B": 2374.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 62,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 62
+      },
+      "under_1ms": 62
+    },
+    "codex/mosh": {
+      "first_ms": [
+        46.81,
+        129.02
+      ],
+      "n": 64,
+      "p50_ms": 0.22,
+      "p95_ms": 46.81,
+      "p99_ms": 129.02,
+      "packets": 115.5,
+      "payload_B": 10012.5,
+      "under_1ms": 56
+    },
+    "codex/predict": {
+      "first_ms": [
+        43.79,
+        63.85
+      ],
+      "local_B": 544,
+      "n": 64,
+      "p50_ms": 0.215,
+      "p95_ms": 43.79,
+      "p99_ms": 63.85,
+      "packets": 70.5,
+      "payload_B": 2395.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 58,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 58
+      },
+      "under_1ms": 58
+    },
+    "codex/ssh": {
+      "first_ms": [
+        41.21,
+        54.7
+      ],
+      "n": 64,
+      "p50_ms": 48.265,
+      "p95_ms": 63.56,
+      "p99_ms": 68.66,
+      "packets": 256,
+      "payload_B": 11454,
+      "under_1ms": 0
+    },
+    "echo/fast": {
+      "first_ms": [
+        40.18,
+        40.4
+      ],
+      "local_B": 365,
+      "n": 64,
+      "p50_ms": 0.23,
+      "p95_ms": 0.75,
+      "p99_ms": 40.4,
+      "packets": 73.5,
+      "payload_B": 2311.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 62,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 62
+      },
+      "under_1ms": 62
+    },
+    "echo/mosh": {
+      "first_ms": [
+        53.99,
+        50.2
+      ],
+      "n": 64,
+      "p50_ms": 0.255,
+      "p95_ms": 21.36,
+      "p99_ms": 53.99,
+      "packets": 99,
+      "payload_B": 7762,
+      "under_1ms": 57
+    },
+    "echo/predict": {
+      "first_ms": [
+        41.3,
+        42.14
+      ],
+      "local_B": 355,
+      "n": 64,
+      "p50_ms": 0.3,
+      "p95_ms": 40.36,
+      "p99_ms": 42.14,
+      "packets": 73.5,
+      "payload_B": 2312.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 60,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 60
+      },
+      "under_1ms": 54
+    },
+    "echo/ssh": {
+      "first_ms": [
+        40.98,
+        40.29
+      ],
+      "n": 64,
+      "p50_ms": 40.78,
+      "p95_ms": 44.59,
+      "p99_ms": 46.9,
+      "packets": 114.5,
+      "payload_B": 2304,
+      "under_1ms": 0
+    },
+    "nvim/fast": {
+      "first_ms": [
+        44.2,
+        60.2
+      ],
+      "local_B": 6105.5,
+      "n": 64,
+      "p50_ms": 0.23,
+      "p95_ms": 1.35,
+      "p99_ms": 60.2,
+      "packets": 103.5,
+      "payload_B": 3359.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 62,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 62
+      },
+      "under_1ms": 59
+    },
+    "nvim/mosh": {
+      "first_ms": [
+        53.33,
+        52.45
+      ],
+      "n": 64,
+      "p50_ms": 0.21,
+      "p95_ms": 20.29,
+      "p99_ms": 53.33,
+      "packets": 98,
+      "payload_B": 9612,
+      "under_1ms": 60
+    },
+    "nvim/predict": {
+      "first_ms": [
+        42.64,
+        61.56
+      ],
+      "local_B": 5984.5,
+      "n": 64,
+      "p50_ms": 0.23,
+      "p95_ms": 61.56,
+      "p99_ms": 320.11,
+      "packets": 97.5,
+      "payload_B": 3161,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 58,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 58
+      },
+      "under_1ms": 56
+    },
+    "nvim/ssh": {
+      "first_ms": [
+        41.59,
+        41.97
+      ],
+      "n": 64,
+      "p50_ms": 41.13,
+      "p95_ms": 172.48,
+      "p99_ms": 337.43,
+      "packets": 105.5,
+      "payload_B": 6356,
+      "under_1ms": 0
+    },
+    "paste/fast": {
+      "first_ms": [
+        41.72,
+        54.62
+      ],
+      "local_B": 2612,
+      "n": 64,
+      "p50_ms": 46.265,
+      "p95_ms": 64.04,
+      "p99_ms": 104.86,
+      "packets": 100,
+      "payload_B": 4702,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 0,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 0
+      },
+      "under_1ms": 0
+    },
+    "paste/mosh": {
+      "first_ms": [
+        55.88,
+        69.74
+      ],
+      "n": 64,
+      "p50_ms": 62.605,
+      "p95_ms": 85.09,
+      "p99_ms": 219.2,
+      "packets": 99.5,
+      "payload_B": 13216,
+      "under_1ms": 0
+    },
+    "paste/predict": {
+      "first_ms": [
+        40.79,
+        53.66
+      ],
+      "local_B": 2612,
+      "n": 64,
+      "p50_ms": 49.8,
+      "p95_ms": 62.55,
+      "p99_ms": 154.85,
+      "packets": 100.5,
+      "payload_B": 4753.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 0,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 0
+      },
+      "under_1ms": 0
+    },
+    "paste/ssh": {
+      "first_ms": [
+        40.61,
+        56.21
+      ],
+      "n": 64,
+      "p50_ms": 47.055,
+      "p95_ms": 61.29,
+      "p99_ms": 65.65,
+      "packets": 98.5,
+      "payload_B": 5632,
+      "under_1ms": 0
+    }
+  },
+  "pause": {
+    "fast": {
+      "first_ms": [
+        60.69
+      ],
+      "local_B": 335,
+      "n": 32,
+      "p50_ms": 0.22,
+      "p95_ms": 54.93,
+      "p99_ms": 60.69,
+      "packets": 68,
+      "payload_B": 2231,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 28,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 28
+      },
+      "under_1ms": 28
+    },
+    "predict": {
+      "first_ms": [
+        59.58
+      ],
+      "local_B": 295,
+      "n": 32,
+      "p50_ms": 0.3,
+      "p95_ms": 59.58,
+      "p99_ms": 88.01,
+      "packets": 69,
+      "payload_B": 2248,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 24,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 24
+      },
+      "under_1ms": 21
+    }
+  },
+  "single_keys": {
+    "fast": {
+      "first_ms": [
+        40.18,
+        44.2,
+        41.5,
+        73.05,
+        40.4,
+        60.2,
+        64.69,
+        83.57
+      ],
+      "local_B": 2631,
+      "n": 256,
+      "p50_ms": 0.23,
+      "p95_ms": 0.95,
+      "p99_ms": 64.69,
+      "packets": 86.62,
+      "payload_B": 2948.88,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 248,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 248
+      },
+      "under_1ms": 244
+    },
+    "mosh": {
+      "first_ms": [
+        53.99,
+        53.33,
+        46.81,
+        75.53,
+        50.2,
+        52.45,
+        129.02,
+        94.47
+      ],
+      "n": 256,
+      "p50_ms": 0.22,
+      "p95_ms": 22.25,
+      "p99_ms": 75.53,
+      "packets": 103.25,
+      "payload_B": 9172.12,
+      "under_1ms": 232
+    },
+    "predict": {
+      "first_ms": [
+        41.3,
+        42.64,
+        43.79,
+        62.45,
+        42.14,
+        61.56,
+        63.85,
+        124.16
+      ],
+      "local_B": 2902.375,
+      "n": 256,
+      "p50_ms": 0.25,
+      "p95_ms": 42.64,
+      "p99_ms": 79.68,
+      "packets": 86.75,
+      "payload_B": 3211.5,
+      "preview": {
+        "cancelled": 0,
+        "confirmed": 236,
+        "corrected": 0,
+        "expired": 0,
+        "predicted": 236
+      },
+      "under_1ms": 227
+    },
+    "ssh": {
+      "first_ms": [
+        40.98,
+        41.59,
+        41.21,
+        73.07,
+        40.29,
+        41.97,
+        54.7,
+        85.71
+      ],
+      "n": 256,
+      "p50_ms": 43.115,
+      "p95_ms": 72.96,
+      "p99_ms": 236.11,
+      "packets": 148.5,
+      "payload_B": 6387.5,
+      "under_1ms": 0
+    }
+  }
+}

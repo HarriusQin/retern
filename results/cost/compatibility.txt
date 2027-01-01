@@ -1,0 +1,24 @@
+verify v2
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+udp_tx=17573 udp_rx=10232 packets_tx=188 packets_rx=189
+server frames=180 verified=180 input=0 pty=8843 state_bytes=7910 datagrams=177 reliable_frames=3 streams=3 moved_rows=0 prefix_bytes=0 flushes=0 snapshots=3 repairs=0 encode_p50_us=22 encode_p95_us=98 ack_p95_ms=0 elapsed_ms=2879 rtt_us=89 peak_pending=1 final=ok
+verify --v3
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+udp_tx=17595 udp_rx=10174 packets_tx=188 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=7910 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=17 encode_p95_us=108 ack_p95_ms=0 elapsed_ms=2878 rtt_us=155 peak_pending=1 final=ok
+verify --v4
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+v3_reference=7910 blank_maps=0 residuals=116 implicit=0 input_wire=0 input_reference=0
+udp_tx=16344 udp_rx=9413 packets_tx=188 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=7419 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=23 encode_p95_us=83 ack_p95_ms=0 elapsed_ms=2878 rtt_us=146 peak_pending=1 final=ok
+verify --v5
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+template_attempts=177 template_hits=143 template_linear=86 template_saved=5235 template_ns=268030
+v3_reference=7910 blank_maps=0 residuals=116 implicit=0 input_wire=0 input_reference=0
+udp_tx=11054 udp_rx=9413 packets_tx=188 packets_rx=187
+server frames=180 verified=180 input=0 pty=8843 state_bytes=2184 datagrams=177 reliable_frames=3 streams=1 moved_rows=0 prefix_bytes=12 flushes=0 snapshots=3 repairs=0 encode_p50_us=24 encode_p95_us=132 ack_p95_ms=0 elapsed_ms=2878 rtt_us=159 peak_pending=1 final=ok
+EOF flush after an idle compact echo OK
+{"server": "target/release/tern", "client": "target/release/tern", "observed": ["READY", "ONE", "SYNC", "FULL", "TIMEOUT", "EOF"], "verified": true}
+Error: SSH stdin disconnected
+eof ok
+hold ok

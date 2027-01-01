@@ -1,0 +1,4 @@
+{"app": "echo", "open_ms": 293.02, "open_udp_B": 19130, "resume_ms": 179.18, "resume_udp_B": 14854, "stale_denied": true, "restored_ms": 1220.46, "rotated_after_cut": true}
+{"app": "nvim", "open_ms": 391.59, "open_udp_B": 18896, "resume_ms": 174.89, "resume_udp_B": 14034, "restored_ms": 1235.35, "rotated_after_cut": true}
+{"app": "claude", "open_ms": 2038.43, "open_udp_B": 19630, "resume_ms": 172.87, "resume_udp_B": 14236, "restored_ms": 1195.41, "rotated_after_cut": true}
+{"app": "codex", "open_ms": 761.29, "open_udp_B": 18242, "resume_ms": 170.07, "resume_udp_B": 13964, "restored_ms": 1205.89, "rotated_after_cut": true}

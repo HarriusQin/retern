@@ -1,0 +1,3 @@
+{"profile": "clean", "applied": 180, "stale": 0, "state": 180, "guard_rejects": 0, "frames": 180, "verified": 180, "repairs": 0, "final": "ok"}
+{"profile": "loss", "applied": 101, "stale": 44, "state": 180, "guard_rejects": 0, "frames": 180, "verified": 101, "repairs": 1, "final": "ok"}
+{"profile": "burst", "applied": 36, "stale": 30, "state": 180, "guard_rejects": 0, "frames": 180, "verified": 36, "repairs": 4, "final": "ok"}

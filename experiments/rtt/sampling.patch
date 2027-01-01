@@ -1,0 +1,573 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+-name = "tern-ack-lab"
++name = "tern-rtt-lab"
+ description = "ReTern — A Resumable Remote Terminal Protocol"
+ version = "0.3.0"
+ edition = "2024"
+ rust-version = "1.96"
+@@ -9,7 +9,7 @@
+ anyhow = "1"
+ ghostty-vt = "=0.9.0"
+ quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs"] }
+-quinn-proto = { version = "0.11", default-features = false }
++quinn-proto = { version = "0.11", default-features = false, features = ["tern-rtt-lab"] }
+ rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs"] }
+ tokio = { version = "1", features = ["rt", "macros", "time", "io-util", "sync", "net"] }
+ rcgen = "0.14"
+--- a/src/cadence.rs
++++ b/src/cadence.rs
+@@ -67,7 +67,10 @@
+     Adaptive,
+     Timing,
+ }
++include!("sampling.rs");
++
+ pub(crate) struct Cadence {
++    sample_ack: Sampler,
+     epoch: Instant,
+     mode: Mode,
+     policy: Policy,
+@@ -81,13 +84,26 @@
+ }
+ impl Cadence {
+     pub fn new(c: &quinn::Connection, enabled: bool) -> Self {
++        if enabled && std::env::var("TERN_SESSION_STATS").is_ok_and(|s| s == "1") {
++            c.start_rtt_log();
++        }
+         let mode = match (enabled, std::env::var("TERN_ACK_POLICY").as_deref()) {
+             (true, Ok("timing")) => Mode::Timing,
+             (true, Ok("fixed")) => Mode::Fixed,
+             (true, Ok("base")) | (false, _) => Mode::Baseline,
+             _ => Mode::Adaptive,
+         };
++        let sampling = match (
++            enabled && mode == Mode::Adaptive,
++            std::env::var("TERN_RTT_SAMPLE").as_deref(),
++        ) {
++            (true, Ok("warm")) => Sampling::Warm,
++            (true, Ok("feedback")) => Sampling::Feedback,
++            (true, Ok("retry")) => Sampling::Retry,
++            _ => Sampling::Off,
++        };
+         Self {
++            sample_ack: Sampler::new(sampling),
+             epoch: Instant::now(),
+             mode,
+             policy: Policy::default(),
+@@ -105,7 +121,7 @@
+         let s = c.stats();
+         let signal = s.path.lost_packets
+             + s.path.congestion_events
+-            + s.frame_tx.immediate_ack
++            + (s.frame_tx.immediate_ack - s.path.calibration)
+             + s.frame_rx.immediate_ack;
+         self.last_signal = signal;
+         self.max_confirmed = self.max_confirmed.max(c.confirmed_ack_delay().as_millis());
+@@ -113,6 +129,7 @@
+         if self.last_path != addr {
+             self.last_path = addr;
+             self.policy = Policy::default();
++            self.sample_ack = Sampler::new(self.sample_ack.mode);
+         }
+         let value = match self.mode {
+             Mode::Baseline => BASE,
+@@ -125,6 +142,15 @@
+                 echo,
+             ),
+         };
++        if self.sample_ack.mode != Sampling::Off {
++            let gaps = self.policy.count;
++            let gap = self.policy.gaps[gaps.saturating_sub(1) % 3];
++            let slow = echo && gap > s.path.min_rtt.as_millis() as u64 + BASE + 5;
++            let ask = self
++                .sample_ack
++                .request(s.path.rtt_updates, s.path.rtt_rejects, gaps, slow);
++            c.calibrate_on_stream(ask);
++        }
+         if value != self.requested {
+             self.changes += 1;
+             self.fallback += usize::from(value == BASE);
+@@ -138,6 +164,11 @@
+     }
+     pub fn report(&self, c: &quinn::Connection) {
+         let s = c.stats();
++        println!("RTT {:?}", c.take_rtt_log());
++        println!(
++            "calibrations={} rtt_updates={}",
++            s.path.calibration, s.path.rtt_updates
++        );
+         println!(
+             "ack_changes={} ack_extended={} ack_returns={} ack_peak_ms={} ack_end_ms={} ack_frequency_tx={} ack_signals={} ack_loss={} ack_probes={} peer_probes={} tail_requeues={} min_rtt_ms={} srtt_ms={}",
+             self.changes,
+@@ -148,7 +179,7 @@
+             s.frame_tx.ack_frequency,
+             self.last_signal,
+             s.path.lost_packets,
+-            s.frame_tx.immediate_ack,
++            s.frame_tx.immediate_ack - s.path.calibration,
+             s.frame_rx.immediate_ack,
+             s.path.tail_requeues,
+             s.path.min_rtt.as_millis(),
+@@ -159,6 +190,40 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    #[test]
++    fn recheck_only_persistent_bias_with_exponential_backoff() {
++        let mut sampler = Sampler::new(Sampling::Retry);
++        let probes: Vec<_> = (2..66)
++            .filter(|&i| sampler.request(i, 15, i as usize, true))
++            .collect();
++        assert_eq!(probes, [2, 6, 14, 30, 62]);
++        let mut sampler = Sampler::new(Sampling::Retry);
++        assert!(sampler.request(2, 3, 2, true));
++        for i in 3..50 {
++            assert!(!sampler.request(i, 1, i as usize, true));
++        }
++    }
++    #[test]
++    fn calibrate_only_on_repeated_rejects_and_bound_cost() {
++        let mut a = Sampler::new(Sampling::Feedback);
++        assert!(!a.request(1, 1, 1, true));
++        assert!(a.request(2, 3, 2, true));
++        for i in 3..18 {
++            assert!(!a.request(i, 15, i as usize, true));
++        }
++        assert!(!a.request(18, 15, 18, false));
++        assert!(!a.request(19, 4, 19, true));
++        assert!(a.request(20, 9, 20, true));
++    }
++    #[test]
++    fn warm_only_uses_two_early_slow_intervals() {
++        let mut a = Sampler::new(Sampling::Warm);
++        for i in 0..32 {
++            assert_eq!(a.request(i, 0, i as usize, true), matches!(i, 1 | 2));
++        }
++        assert!(!a.request(32, 15, 1, false));
++        assert!(!Sampler::new(Sampling::Off).request(1, 15, 1, true));
++    }
+     fn sample(p: &mut Policy, t: u64) -> u64 {
+         p.observe(t, 55, 0, true)
+     }
+--- a/scripts/bench.py
++++ b/scripts/bench.py
+@@ -333,6 +333,11 @@
+             if not re.fullmatch(r"[0-9a-f]{64}\.[0-9a-f]{64}", pin):
+                 raise RuntimeError("missing client pin")
+             command = setup + 'export TERN_HOME="$work/tern" TERN_SESSION_STATS=1\n'
++            sampling = os.environ.get("TERN_RTT_SAMPLE", "off")
++            if sampling not in ("off", "warm", "feedback", "retry"):
++                raise ValueError("unknown RTT sampling policy")
++            stats["sampling"] = sampling
++            command += f"export TERN_RTT_SAMPLE={sampling}\n"
+             if "TERN_ACK_POLICY" in os.environ:
+                 mode = os.environ["TERN_ACK_POLICY"]
+                 if mode not in ("base", "fixed", "adaptive", "timing"):
+@@ -539,6 +544,10 @@
+                 )
+                 text = ""
+             text += ch
++            if meter and meter.step and len(delays) == (0 if meter.step < 0 else 12):
++                meter.delay_ms = max(meter.step, 0)
++                stats["rtt_step_ms"] = meter.step
++                stats["rtt_step_key"] = len(delays) + 1
+             if args.pause_every and delays and len(delays) % args.pause_every == 0:
+                 stats["pause_every"] = args.pause_every
+                 time.sleep(1.2)
+@@ -725,6 +734,9 @@
+             stats.update(ssh_tx=int(match[1]), ssh_rx=int(match[2]))
+         if not (ssh or mosh or et):
+             summary = server.stdout.read().decode()
++            for line in summary.splitlines():
++                if line.startswith("RTT "):
++                    stats["rtt_trace_us"] = json.loads(line[4:])
+             marker = (
+                 "session state_bytes=" if args.via == "relay-session1" else "final=ok"
+             )
+--- a/scripts/peer.py
++++ b/scripts/peer.py
+@@ -1,6 +1,7 @@
+ """Comparison harness. Only UDP lengths and counts leave the forwarder."""
+ 
+ import errno
++from collections import deque
+ import os
+ import pty
+ import re
+@@ -27,6 +28,10 @@
+         self.up = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+         self.up.connect((ip, port))
+         self.counter = ZERO.copy()
++        self.step = int(os.environ.get("TERN_RTT_STEP_MS", "0"))
++        if not -100 <= self.step <= 100:
++            raise ValueError("invalid delay")
++        self.delay_ms = max(-self.step, 0)
+         self.lengths=[]
+         self.lock = threading.Lock()
+         self.stop = threading.Event()
+@@ -72,9 +77,13 @@
+ 
+     def forward(self):
+         addr = None
++        delayed = deque()
+         try:
+             while not self.stop.is_set():
+-                for s in select.select([self.down, self.up], [], [], 0.05)[0]:
++                while delayed and delayed[0][0] <= time.monotonic():
++                    self.up.send(delayed.popleft()[1])
++                timeout = min(0.05, max(0, delayed[0][0] - time.monotonic())) if delayed else 0.05
++                for s in select.select([self.down, self.up], [], [], timeout)[0]:
+                     data, source = s.recvfrom(65535)
+                     upload = s is self.down
+                     if upload:
+@@ -96,7 +105,9 @@
+                             self.dropped.append(len(data))
+                             self.drop = False
+                             continue
+-                    if upload:
++                    if upload and (delayed or self.delay_ms):
++                        delayed.append((time.monotonic() + self.delay_ms / 1000, data))
++                    elif upload:
+                         self.up.send(data)
+                     else:
+                         self.down.sendto(data, addr)
+--- a/scripts/session_test.py
++++ b/scripts/session_test.py
+@@ -16,7 +16,7 @@
+ 
+ import drafts
+ 
+-EXE = "target/release/tern-ack-lab"
++EXE = "target/release/tern-rtt-lab"
+ 
+ 
+ def identity(home):
+--- a/scripts/masks.py
++++ b/scripts/masks.py
+@@ -13,7 +13,7 @@
+ 
+ from session_test import frame, identity, line, stop
+ 
+-EXE = "target/release/tern-ack-lab"
++EXE = "target/release/tern-rtt-lab"
+ PROGRAM = r"""
+ import os,tty
+ tty.setraw(0)
+--- a/quinn/src/connection.rs
++++ b/quinn/src/connection.rs
+@@ -550,6 +550,25 @@
+         self.0.state.lock("min_rtt").inner.min_rtt()
+     }
+ 
++    /// Set or cancel a one-shot sampling request on the next stream write.
++    pub fn calibrate_on_stream(&self, enable: bool) {
++        self.0
++            .state
++            .lock("calibrate_on_stream")
++            .inner
++            .calibrate_on_stream(enable);
++    }
++
++    /// Start the bounded RTT experiment trace.
++    pub fn start_rtt_log(&self) {
++        self.0.state.lock("start_rtt_log").inner.start_rtt_log();
++    }
++
++    /// Finish the RTT trace.
++    pub fn take_rtt_log(&self) -> Vec<[u64; 8]> {
++        self.0.state.lock("take_rtt_log").inner.take_rtt_log()
++    }
++
+     /// Update the outgoing request without scheduling a stand-alone packet.
+     pub fn set_interactive_ack_delay(&self, delay: Option<Duration>, repair: bool) {
+         self.0
+--- a/quinn-proto/Cargo.toml
++++ b/quinn-proto/Cargo.toml
+@@ -40,6 +40,7 @@
+ ]
+ 
+ [features]
++tern-rtt-lab = []
+ __rustls-post-quantum-test = []
+ aws-lc-rs = [
+     "dep:aws-lc-rs",
+--- a/quinn-proto/src/connection/mod.rs
++++ b/quinn-proto/src/connection/mod.rs
+@@ -1296,6 +1296,25 @@
+         stats
+     }
+ 
++    /// Request a prompt ACK on the next stream write without waking the sender.
++    pub fn calibrate_on_stream(&mut self, enable: bool) {
++        self.ack_frequency.calibrate = enable
++            && self.peer_supports_ack_frequency()
++            && self.side.is_server()
++            && self.path.validated
++            && !self.is_handshaking();
++    }
++
++    /// Lab only. Record at most 96 data-space RTT updates after authentication.
++    pub fn start_rtt_log(&mut self) {
++        self.ack_frequency.samples = Some(Vec::with_capacity(96));
++    }
++
++    /// Consume timing counters in microseconds. No packet bytes or stream IDs.
++    pub fn take_rtt_log(&mut self) -> Vec<[u64; 8]> {
++        self.ack_frequency.samples.take().unwrap_or_default()
++    }
++
+     /// Set a per-connection ACK_FREQUENCY request for the next transmit poll.
+     /// None restores the transport policy. Does not change incoming ACK deadlines.
+     pub fn set_interactive_ack_delay(&mut self, delay: Option<Duration>, repair: bool) {
+@@ -1560,7 +1579,29 @@
+                 )
+             };
+             let rtt = now.saturating_duration_since(self.spaces[space].largest_acked_packet_sent);
+-            self.path.rtt.update(ack_delay, rtt);
++            let used = self.path.rtt.update(ack_delay, rtt);
++            if space == SpaceId::Data {
++                let rejected = ack_delay >= Duration::from_millis(10) && used == rtt;
++                self.stats.path.rtt_updates += 1;
++                self.stats.path.rtt_rejects =
++                    ((self.stats.path.rtt_rejects << 1) | u8::from(rejected)) & 15;
++            }
++            if space == SpaceId::Data && self.ack_frequency.samples.is_some() {
++                let pto = self.pto(space);
++                let log = self.ack_frequency.samples.as_mut().unwrap();
++                if log.len() < 96 {
++                    log.push([
++                        rtt.as_micros() as u64,
++                        ack.delay << self.peer_params.ack_delay_exponent.0,
++                        ack_delay.as_micros() as u64,
++                        self.path.rtt.min().as_micros() as u64,
++                        used.as_micros() as u64,
++                        self.path.rtt.get().as_micros() as u64,
++                        pto.as_micros() as u64,
++                        self.ack_frequency.peer_max_ack_delay.as_micros() as u64,
++                    ]);
++                }
++            }
+             if self.path.first_packet_after_rtt_sample.is_none() {
+                 self.path.first_packet_after_rtt_sample =
+                     Some((space, self.spaces[space].next_packet_number));
+@@ -3110,6 +3151,8 @@
+ 
+     fn migrate(&mut self, now: Instant, remote: SocketAddr) {
+         trace!(%remote, "migration initiated");
++        self.ack_frequency.calibrate = false;
++        self.stats.path.rtt_rejects = 0;
+         self.path_counter = self.path_counter.wrapping_add(1);
+         // Reset rtt/congestion state for new path unless it looks like a NAT rebinding.
+         // Note that the congestion window will not grow until validation terminates. Helps mitigate
+@@ -3231,7 +3274,15 @@
+         }
+ 
+         // IMMEDIATE_ACK
+-        if mem::replace(&mut space.immediate_ack_pending, false) {
++        let regular = mem::replace(&mut space.immediate_ack_pending, false);
++        let sample = space_id == SpaceId::Data
++            && !is_0rtt
++            && self.streams.can_send_stream_data()
++            && mem::take(&mut self.ack_frequency.calibrate);
++        if sample && !regular {
++            self.stats.path.calibration += 1;
++        }
++        if regular || sample {
+             trace!("IMMEDIATE_ACK");
+             buf.write(frame::FrameType::IMMEDIATE_ACK);
+             sent.non_retransmits = true;
+--- a/quinn-proto/src/connection/stats.rs
++++ b/quinn-proto/src/connection/stats.rs
+@@ -159,6 +159,12 @@
+     pub current_mtu: u16,
+     /// Tiny STREAM ranges moved to a response to an IMMEDIATE_ACK request.
+     pub tail_requeues: u64,
++    /// Number of data-space RTT updates.
++    pub rtt_updates: u64,
++    /// Last four samples where at least 10 ms of ACK delay could not be removed.
++    pub rtt_rejects: u8,
++    /// Explicit calibration requests sent with stream data.
++    pub calibration: u64,
+ }
+ 
+ /// Connection statistics
+--- a/quinn-proto/src/connection/paths.rs
++++ b/quinn-proto/src/connection/paths.rs
+@@ -332,7 +332,7 @@
+         self.get() + cmp::max(4 * self.var, TIMER_GRANULARITY)
+     }
+ 
+-    pub(crate) fn update(&mut self, ack_delay: Duration, rtt: Duration) {
++    pub(crate) fn update(&mut self, ack_delay: Duration, rtt: Duration) -> Duration {
+         self.latest = rtt;
+         // min_rtt ignores ack delay.
+         self.min = cmp::min(self.min, self.latest);
+@@ -346,10 +346,12 @@
+             let var_sample = smoothed.abs_diff(adjusted_rtt);
+             self.var = (3 * self.var + var_sample) / 4;
+             self.smoothed = Some((7 * smoothed + adjusted_rtt) / 8);
++            adjusted_rtt
+         } else {
+             self.smoothed = Some(self.latest);
+             self.var = self.latest / 2;
+             self.min = self.latest;
++            self.latest
+         }
+     }
+ }
+--- a/quinn-proto/src/connection/ack_frequency.rs
++++ b/quinn-proto/src/connection/ack_frequency.rs
+@@ -14,6 +14,8 @@
+     // Per-connection opt-in, independent of the endpoint's shared transport config.
+     pub(super) interactive_delay: Option<Duration>,
+     pub(super) repair_armed: bool,
++    pub(super) calibrate: bool,
++    pub(super) samples: Option<Vec<[u64; 8]>>,
+     // A lost ACK_FREQUENCY might already be in use at the peer.
+     unconfirmed_peak: Duration,
+     retry: bool,
+@@ -33,6 +35,8 @@
+             next_outgoing_sequence_number: VarInt(0),
+             interactive_delay: None,
+             repair_armed: false,
++            calibrate: false,
++            samples: None,
+             unconfirmed_peak: Duration::ZERO,
+             retry: false,
+             peer_max_ack_delay: default_max_ack_delay,
+--- a/quinn-proto/src/tests/mod.rs
++++ b/quinn-proto/src/tests/mod.rs
+@@ -3567,6 +3567,130 @@
+     );
+ }
+ 
++// The lab copies this exact policy into the application and this test.
++include!("sampling.rs");
++
++#[test]
++fn rtt_sampling_on_matched_jitter_paths() {
++    // Each policy sees the same synthetic sequence, once per completed write.
++    // No piggybacked input in this test. Traffic costs are measured separately.
++    for seed in 1..=32u32 {
++        for mode in [
++            Sampling::Off,
++            Sampling::Warm,
++            Sampling::Feedback,
++            Sampling::Retry,
++        ] {
++            let mut cfg = server_config();
++            let mut t = TransportConfig::default();
++            t.deterministic_packet_numbers(true)
++                .ack_frequency_config(Some(AckFrequencyConfig::default()))
++                .mtu_discovery_config(None);
++            cfg.transport = Arc::new(t);
++            let mut cli = client_config_with_deterministic_pns();
++            Arc::get_mut(&mut cli.transport)
++                .unwrap()
++                .mtu_discovery_config(None);
++            let mut pair = Pair::new(Default::default(), cfg);
++            pair.latency = Duration::from_millis(37);
++            let (client, server) = pair.connect_with(cli);
++            pair.drive();
++            let c = pair.server_conn_mut(server);
++            c.set_interactive_ack_delay(Some(Duration::from_millis(125)), false);
++            c.start_rtt_log();
++            let stream = pair.server_streams(server).open(Dir::Uni).unwrap();
++            let mut sampler = Sampler::new(mode);
++            let mut state = seed;
++            let mut truth = 74000u64;
++            for i in 0..32 {
++                state = state.wrapping_mul(1664525).wrapping_add(1013904223);
++                let leg_ms = 25 + ((state >> 8) % 21) as u64;
++                pair.latency = Duration::from_millis(leg_ms);
++                truth = (7 * truth + 2000 * leg_ms) / 8;
++                let c = pair.server_conn_mut(server);
++                let p = c.stats().path;
++                c.calibrate_on_stream(sampler.request(p.rtt_updates, p.rtt_rejects, i, true));
++                assert_eq!(pair.server_send(server, stream).write(b"z").unwrap(), 1);
++                assert!(!pair.drive_bounded());
++            }
++            let c = pair.server_conn_mut(server);
++            let log = c.take_rtt_log();
++            assert_eq!(log.len(), 32);
++            let p = c.stats().path;
++            assert!(p.calibration <= 4);
++            let last = log.last().unwrap();
++            let rejected = log.iter().filter(|r| r[4] == r[0] && r[2] >= 10000).count();
++            println!(
++                "MATCHED,{seed},{mode:?},{truth},{},{},{},{},{}",
++                last[5], last[6], p.calibration, rejected, p.lost_packets
++            );
++            assert_eq!(pair.client_streams(client).accept(Dir::Uni), Some(stream));
++            assert_eq!(stream_chunks(pair.client_recv(client, stream)), [b'z'; 32]);
++        }
++    }
++}
++
++#[test]
++fn rtt_sampling_refreshes_a_stale_minimum_without_changing_ack_math() {
++    let _guard = subscribe();
++    for calibrate in [false, true] {
++        let mut cfg = server_config();
++        let mut t = TransportConfig::default();
++        let mut ack = AckFrequencyConfig::default();
++        ack.max_ack_delay(Some(Duration::from_millis(40)));
++        t.deterministic_packet_numbers(true)
++            .ack_frequency_config(Some(ack))
++            .mtu_discovery_config(None);
++        cfg.transport = Arc::new(t);
++        let mut cli = client_config_with_deterministic_pns();
++        Arc::get_mut(&mut cli.transport)
++            .unwrap()
++            .mtu_discovery_config(None);
++        let mut pair = Pair::new(Default::default(), cfg);
++        pair.latency = Duration::from_millis(37);
++        let (client, server) = pair.connect_with(cli);
++        pair.drive();
++        let c = pair.server_conn_mut(server);
++        c.set_interactive_ack_delay(Some(Duration::from_millis(125)), false);
++        c.start_rtt_log();
++        let stream = pair.server_streams(server).open(Dir::Uni).unwrap();
++        pair.latency = Duration::from_millis(25);
++        let mut next = 0;
++        for _ in 0..32 {
++            let c = pair.server_conn_mut(server);
++            let p = c.stats().path;
++            let ask = calibrate && p.rtt_updates >= next && p.rtt_rejects.count_ones() >= 2;
++            if ask {
++                next = p.rtt_updates + 16;
++            }
++            c.calibrate_on_stream(ask);
++            assert_eq!(pair.server_send(server, stream).write(b"x").unwrap(), 1);
++            assert!(!pair.drive_bounded());
++        }
++        let c = pair.server_conn_mut(server);
++        let log = c.take_rtt_log();
++        let p = c.stats().path;
++        println!(
++            "calibrate={calibrate} requests={} first={:?} last={:?}",
++            p.calibration,
++            &log[..3],
++            log.last()
++        );
++        assert_eq!(p.calibration, u64::from(calibrate));
++        assert_eq!(
++            p.min_rtt,
++            Duration::from_millis(if calibrate { 50 } else { 74 })
++        );
++        if calibrate {
++            assert!(p.rtt < Duration::from_millis(55));
++        } else {
++            assert!(p.rtt > Duration::from_millis(160));
++        }
++        assert_eq!(pair.client_streams(client).accept(Dir::Uni), Some(stream));
++        assert_eq!(stream_chunks(pair.client_recv(client, stream)), [b'x'; 32]);
++    }
++}
++
+ #[test]
+ fn ack_frequency_probe_repair_preserves_stream_offsets() {
+     let _guard = subscribe();

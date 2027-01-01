@@ -1,0 +1,3 @@
+client profile=clean applied=180 stale=0 state=180 vim_echo=false
+udp_tx=21385 udp_rx=10273 packets_tx=190 packets_rx=189
+server frames=180 verified=180 input=0 pty=8843 state_bytes=11643 datagrams=177 reliable_frames=3 streams=3 moved_rows=0 prefix_bytes=0 flushes=0 snapshots=3 repairs=0 encode_p50_us=33 encode_p95_us=244 ack_p95_ms=41 elapsed_ms=2935 rtt_us=39732 final=ok

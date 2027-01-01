@@ -1,0 +1,2 @@
+{"fault": "wrong", "frames": [2, 3, 4, 5, 6, 7, 8], "ms": [80.89, 39.79, 41.58, 461.82, 41.04, 109.92], "verified": true, "context_resets": 1, "shared_hits": 3, "guard_bytes": 12, "checkpoint_bytes": 8, "repairs": 1, "input_expired": 1, "cache_expired": 1}
+{"fault": "missing", "frames": [2, 3, 4, 5, 6, 7, 8], "ms": [81.19, 41.55, 40.29, 464.63, 39.62, 111.17], "verified": true, "context_resets": 1, "shared_hits": 3, "guard_bytes": 12, "checkpoint_bytes": 8, "repairs": 1, "input_expired": 1, "cache_expired": 1}

@@ -1,0 +1,2 @@
+{"server": "mac", "one_connection": true, "two_sessions": true, "isolated_unshare": true, "shared_cut": true}
+{"server": "linux", "one_connection": true, "two_sessions": true, "isolated_unshare": true, "shared_cut": false}
