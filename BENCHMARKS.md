@@ -55,4 +55,4 @@ loss 每 10 个数据报丢 3 个，burst 每 20 个丢 14 个。两者都额外
 - 修复了可靠流 FIN 确认、空闲保活、无画面变化时的修复定时器和 SSH 输入断开时 PTY 写端的析构顺序。独立回归包括空闲 33 秒后继续输出、同步输出期间恢复丢失帧、SSH EOF 时回收子进程。
 - 当前优先排查两次长尾，按输入、PTY 首次输出、状态提交、网络到达和可见状态记录分段耗时。长期连接的收益还需独立测量。
 
-原始记录见 [SSH 与 ReTern](results/after.jsonl)、[SSH 压缩](results/compressed.jsonl)、[早期调优样本](results/before.jsonl)、[初版差分](results/sync-before.txt) 和 [最终差分](results/sync.txt)。复跑与汇总命令见 [README](README.md)。
+原始记录见 [SSH 与 ReTern](results/after.jsonl)、[SSH 压缩](results/compressed.jsonl)、[早期调优样本](results/before.jsonl)、[初版差分](results/sync-before.txt) 和 [最终差分](results/sync.txt)。复跑与汇总命令见[双机基准测试](docs/development.md#双机基准测试)。

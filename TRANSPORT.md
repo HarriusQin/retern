@@ -47,7 +47,7 @@ Neovim 0.13.0 用干净配置，放弃缓冲区退出。Claude Code 2.1.314、Co
 ## 从音视频处理借用的做法
 
 - **运动补偿。** 借用 [VP8 帧间预测](https://www.rfc-editor.org/rfc/rfc6386.html#section-16)中寻找参考内容的思路。对每次都用绝对坐标重写 22 行的负载，31 次上移每次复用 21 行，合计 651 行。可见行的全部单元格、样式和宽度必须相等。三轮平均的状态净荷由 52,524 B 降到 5,198 B，减少 **90.1%**。含 SSH 引导的总量从普通 SSH 的 77,727 B 降到 24,205 B，减少 **68.9%**。这组数据来自可重复的合成滚动，不能直接外推到所有编辑器。
-- **关键帧和参考帧。** 主备屏或尺寸切换使旧基线失效时走可靠快照。可覆盖更新允许丢弃过期帧。慢前端若错过所需基线，本地中继从最新网格生成快照，不排队播放旧画面。字体和渲染差异仍受 [README](README.md) 所列边界限制。
+- **关键帧和参考帧。** 主备屏或尺寸切换使旧基线失效时走可靠快照。可覆盖更新允许丢弃过期帧。慢前端若错过所需基线，本地中继从最新网格生成快照，不排队播放旧画面。字体和渲染差异详见[终端支持范围](docs/development.md#终端支持范围)。
 - **分离显示与反馈。** 交互不增加固定播放缓冲。普通差分立即显示，确认最多等 34 ms。可靠紧凑回显只保留一份待发确认，在输入、下一帧或 EOF 时发送。250 ms 定时策略在 300 ms 间隔曾达到 5.00 包/键，最终降至 3.03。0、10、34、50、100、300 ms 间隔的最终包数依次为 2.06、2.06、2.06、3.03、3.03、3.03，每种间隔 32 键。此间隔从观察到回显后起算。
 
 ## 故障注入与复现
@@ -56,6 +56,6 @@ Neovim 0.13.0 用干净配置，放弃缓冲区退出。Claude Code 2.1.314、Co
 
 反向测试在 Linux 运行 180 帧 PTY，Mac 解码。clean、loss、burst 分别应用并校验 180、101、36 帧，末态均为 180，可靠修复次数为 0、1、4。后两项是在接收 QUIC 数据报后注入丢弃、重复和延迟，具体规则沿用 [v2 报告](BENCHMARKS.md)。[最终三组记录](results/v3/release/sync.txt)和[v2 兼容检查](results/v3/release/legacy.txt)
 
-主表采用[原配对测量](results/v3/steady.jsonl)和[滚动对照](results/v3/scroll.jsonl)中的 SSH 与 v2，再用[最后版本](results/v3/release/steady.jsonl)的 v3 结果。两批在同一对机器分时执行，部分时段有其他测试连接，未做网络整形。稳定窗口开始前等 380 ms，结束后也等 380 ms。早期记录中的 `streams` 是可靠帧数，最终版另外区分物理流数和长度前缀。时间间隔原始样本见[早期](results/v3/gaps.jsonl)和[最终](results/v3/release/gaps.jsonl)。在仓库运行 `python3 scripts/transport_summary.py` 可复算[汇总](results/v3/summary.txt)。完整重测见 [README](README.md)。
+主表采用[原配对测量](results/v3/steady.jsonl)和[滚动对照](results/v3/scroll.jsonl)中的 SSH 与 v2，再用[最后版本](results/v3/release/steady.jsonl)的 v3 结果。两批在同一对机器分时执行，部分时段有其他测试连接，未做网络整形。稳定窗口开始前等 380 ms，结束后也等 380 ms。早期记录中的 `streams` 是可靠帧数，最终版另外区分物理流数和长度前缀。时间间隔原始样本见[早期](results/v3/gaps.jsonl)和[最终](results/v3/release/gaps.jsonl)。在仓库运行 `python3 scripts/transport_summary.py` 可复算[汇总](results/v3/summary.txt)。完整重测见[传输分层测试](docs/development.md#传输分层测试)。
 
 单独的反向 Vim 自动检查曾有一次远端客户端以状态 1 退出。当时测试脚本没有在异常里显示捕获的标准错误，无法从该次记录确定原因。脚本已改为在失败时显示错误末尾，之后[第一批 10 次](results/v3/release/vim-check.txt)和[第二批 15 次](results/v3/release/vim-repeat.txt)连续通过。原因仍未确定。此项运行的是 Vim，独立于主表的 Neovim。

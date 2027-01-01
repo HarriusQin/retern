@@ -1,6 +1,6 @@
 # 贡献指南
 
-- 构建与测试见 [README](README.md)：`cargo build --locked --release`、`cargo test --locked --release`、`python3 scripts/check.py`。
+- 按[快速开始](README.md#构建)构建，再运行[本机测试](docs/development.md#本机测试)。
 - 双机脚本需要两台可 SSH 的机器（Linux 客户端与 macOS/Linux 服务端）及可达的 UDP 地址。PR 不要求跑全量双机实验，但涉及线格式、认证或编码的改动，请说明已在哪些协议版本（`retern/1`、`retern/2`、`tern-lab/*`）上验证过兼容性。
 - 修改协议或编码时：
   - 更新 `PROTOCOL.md` 对应小节与 §16 修改记录；
